@@ -15,7 +15,9 @@ export function approveQuotation(q) {
   const req = requests.find((r) => r.id === q.request);
   const order = {
     id: nextId(orders, "ORD-", 502), customer: q.customer || req?.customer || "-", item: req?.title || q.request || "-",
-    source: req?.type === "Vehicle" ? "Auction / dealer" : req?.type === "Parts" ? "Parts supplier" : "Freight booking",
+    source: req?.type === "Vehicle" ? "Dealership / auction" : req?.type === "Parts" || req?.type === "Product" ? "Sinai CargoWave sourcing" : "Freight booking",
+    // Internal sourcing data travels with the order for staff. It is never part of the customer's view.
+    supplier: q.supplier || "", supplierLink: q.supplierLink || "", purchaseCost: q.purchaseCost ?? "", margin: q.margin ?? "",
     total: Number(q.total), quotation: q.id, invoice: "", stage: "Order confirmed", created: today(), assignee: req?.assignee || "Unassigned", status: "Active",
   };
   saveRows("/orders", [order, ...orders]);

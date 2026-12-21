@@ -14,7 +14,7 @@ export const sections = [
   },
   {
     path: "/quotations", label: "Quotations", roles: ["Super Admin", "Sales"], addLabel: "New quotation", statusKey: "status", link: (r) => `/quotations/${r.id}`,
-    columns: [["id", "Quote"], ["request", "Request"], ["customer", "Customer"], ["item", "Item"], ["itemCost", "Item cost", "usd"], ["shipping", "Shipping", "usd"], ["fee", "Service fee", "usd"], ["total", "Total (USD)", "usd"], ["totalGhs", "Total (GHS)", "ghs"], ["created", "Created"], ["expires", "Expires"], ["status", "Status", "badge"]],
+    columns: [["id", "Quote"], ["request", "Request"], ["customer", "Customer"], ["item", "Item"], ["itemCost", "Item price", "usd"], ["margin", "Margin", "usd"], ["shipping", "Shipping", "usd"], ["fee", "Service fee", "usd"], ["total", "Total (USD)", "usd"], ["totalGhs", "Total (GHS)", "ghs"], ["created", "Created"], ["expires", "Expires"], ["status", "Status", "badge"]],
     rows: d.quotations,
   },
   {

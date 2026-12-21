@@ -97,13 +97,30 @@ export default function OrderDetail({ user }) {
           <Card title="Price breakdown">
             {quote ? (
               <dl className="p-dl">
-                <dt>Item cost</dt><dd>{usd(quote.itemCost)}</dd>
+                <dt>Item price</dt><dd>{usd(quote.itemCost)}</dd>
                 <dt>Shipping</dt><dd>{usd(quote.shipping)}</dd>
                 <dt>Service fee</dt><dd>{usd(quote.fee)}</dd>
                 <dt>Total</dt><dd><b>{usd(quote.total)}</b> (GH₵{Math.round(quote.total * rate).toLocaleString("en-US")})</dd>
               </dl>
             ) : <p className="body">This order was not created from a quotation. Order value {usd(order.total)} (GH₵{Math.round(order.total * rate).toLocaleString("en-US")}).</p>}
           </Card>
+          {(() => {
+            // Parts and products are bought by Sinai. Supplier, cost and margin are for staff only.
+            const s = order.supplier || order.purchaseCost !== undefined && order.purchaseCost !== "" ? order : quote?.supplier ? quote : null;
+            if (!s) return null;
+            const pct = s.purchaseCost ? Math.round((Number(s.margin || 0) / Number(s.purchaseCost)) * 100) : null;
+            return (
+              <Card title="Sourcing" className="p-internal">
+                <span className="p-internal-tag">Admin only · never shown to the customer</span>
+                <dl className="p-dl">
+                  <dt>Supplier</dt><dd>{s.supplier || "-"}</dd>
+                  <dt>Supplier link</dt><dd>{s.supplierLink ? <a className="p-link" href={s.supplierLink} target="_blank" rel="noreferrer">Open ↗</a> : "-"}</dd>
+                  <dt>Purchase cost</dt><dd>{s.purchaseCost !== undefined && s.purchaseCost !== "" ? usd(s.purchaseCost) : "-"}</dd>
+                  <dt>Margin</dt><dd>{s.margin !== undefined && s.margin !== "" ? `${usd(s.margin)}${pct !== null ? ` (${pct}%)` : ""}` : "-"}</dd>
+                </dl>
+              </Card>
+            );
+          })()}
           <Card title={`Shipments (${orderShipments.length})`}>
             {orderShipments.length ? <ul className="p-notes">{orderShipments.map((s) => <li key={s.id}><Link className="p-link" to={`/shipments/${s.id}`}>{s.id}</Link> {s.mode} · {s.route}<small>ETA {s.eta} · {s.stage}</small></li>)}</ul> : <p className="body">Not on a shipment yet.</p>}
           </Card>

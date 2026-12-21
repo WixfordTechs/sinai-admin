@@ -124,7 +124,7 @@ export default function Reports() {
             ]} />
           </Card>
           <Card title="Shipments by mode">
-            <SegBar tall parts={["Ocean", "Container", "Air", "RoRo"].map((m, i) => ({ label: m, value: shipments.filter((s) => s.mode === m).length, color: ["var(--v1)", "var(--v2)", "var(--v3)", "var(--v4)"][i], ink: i === 0 ? "#ffffff" : undefined }))} />
+            <SegBar tall parts={[["Shared container", "Shared"], ["Full container", "Full container"], ["RoRo", "RoRo"], ["Air", "Air"]].map(([m, key], i) => ({ label: m, value: shipments.filter((s) => String(s.mode).includes(key)).length, color: ["var(--v1)", "var(--v2)", "var(--v3)", "var(--v4)"][i], ink: i === 0 ? "#ffffff" : undefined }))} />
           </Card>
         </div>
       </div>

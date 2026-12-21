@@ -10,11 +10,13 @@ export default function RequestDetail({ user }) {
   // Look in the saved list first so requests added in the panel can be opened too.
   const [rows, setRows] = useState(() => loadRows("/requests", d.requests));
   const req = rows.find((r) => r.id === id);
-  const extra = d.requestDetail[id] || { fields: [], history: [], messages: [] };
+  const extra = d.requestDetail[id] || { fields: [], history: [], messages: [], files: [] };
+  // Auto parts: Sinai sources and buys every part, so customers give no budget or supplier link.
+  const isParts = req?.type === "Parts";
   const detail = {
     ...extra,
     fields: [
-      ["Request", req?.title || "-"], ["Type", req?.type || "-"], ["Customer budget", req?.budget ? "$" + Number(req.budget).toLocaleString("en-US") : "-"],
+      ["Request", req?.title || "-"], ["Type", req?.type || "-"], ...(isParts ? [] : [["Customer budget", req?.budget ? "$" + Number(req.budget).toLocaleString("en-US") : "-"]]),
       ["Destination", req?.destination || "-"], ["Priority", req?.priority || "-"], ["Arrived via", req?.source || "-"], ["Assigned to", req?.assignee || "-"], ["Submitted", req?.date || "-"],
       ...extra.fields,
     ],
@@ -53,6 +55,8 @@ export default function RequestDetail({ user }) {
     setNote("");
   };
   const step = d.requestFlow.indexOf(status);
+  const files = extra.files || [];
+  const fit = req.fitment || {};
 
   return (
     <div className="p-body" style={{ paddingTop: 32 }}>
@@ -88,6 +92,25 @@ export default function RequestDetail({ user }) {
             </div>
             <dl className="p-dl">{detail.fields.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd>{v}</dd></Fragment>)}</dl>
           </Card>
+          <Card title={`Customer attachments (${files.length})`}>
+            {files.length ? (
+              <ul className="p-files">{files.map((f) => <li key={f}><span>📎 {f}</span><button type="button" className="p-link small" onClick={() => alert("File preview and download work once the backend stores uploads.")}>Open</button></li>)}</ul>
+            ) : <p className="body">The customer did not attach any photos or documents.</p>}
+          </Card>
+          {isParts && (
+            <Card title="Compatibility check" className="p-internal">
+              <span className="p-internal-tag">Staff only</span>
+              <p className="small">Verify the part against the customer's VIN before you create the quotation.</p>
+              <label className="check" style={{ margin: "10px 0" }}>
+                <input type="checkbox" checked={!!fit.ok} onChange={(e) => patch({ fitment: { ...fit, ok: e.target.checked, by: user.name }, history: [...history, { status: e.target.checked ? "Fitment verified against VIN" : "Fitment check reopened", when: "just now", by: user.name }] })} />
+                Part fits the customer's VIN
+              </label>
+              <label className="field">Fitment note (OEM number, interchange, etc.)
+                <input defaultValue={fit.note || ""} onBlur={(e) => e.target.value !== (fit.note || "") && patch({ fitment: { ...fit, note: e.target.value } })} placeholder="e.g. OEM 86511-F2000 confirmed for this VIN" />
+              </label>
+              {fit.ok && <p className="small" style={{ marginTop: 8 }}>✓ Verified by {fit.by}</p>}
+            </Card>
+          )}
           <Card title="Customer">
             {customer ? (
               <dl className="p-dl">

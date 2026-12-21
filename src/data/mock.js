@@ -11,27 +11,31 @@ export const customers = [
   { id: "C-002", name: "Esi Appiah", email: "esi@example.com", phone: "+233 26 555 0101", city: "Takoradi", country: "Ghana", joined: "2026-08-03", orders: 1, status: "Active" },
   { id: "C-003", name: "Nana Owusu", email: "nana@example.com", phone: "+233 54 777 8899", city: "Tema", country: "Ghana", joined: "2026-03-21", orders: 5, status: "Active" },
   { id: "C-004", name: "Kojo Danso", email: "kojo@example.com", phone: "+233 24 222 3333", city: "Kumasi", country: "Ghana", joined: "2026-10-09", orders: 0, status: "Suspended" },
+  { id: "C-005", name: "Yaw Boateng", email: "yaw@example.com", phone: "+233 20 444 5566", city: "Accra", country: "Ghana", joined: "2026-12-20", orders: 0, status: "Pending activation" },
 ];
 
 export const requests = [
   { id: "REQ-1042", type: "Vehicle", customer: "Kwame Mensah", title: "2019 Toyota Camry SE", budget: 14000, destination: "Tema port", priority: "High", source: "Portal", date: "2026-12-20", assignee: "Ama Sales", status: "New" },
-  { id: "REQ-1041", type: "Parts", customer: "Esi Appiah", title: "Honda CR-V engine (used)", budget: 2200, destination: "Tema port", priority: "Normal", source: "Website", date: "2026-12-19", assignee: "Ama Sales", status: "Under Review" },
+  { id: "REQ-1041", type: "Parts", customer: "Esi Appiah", title: "Honda CR-V engine (used)", budget: 0, destination: "Tema port", priority: "Normal", source: "Website", date: "2026-12-19", assignee: "Ama Sales", status: "Under Review" },
+  { id: "REQ-1040", type: "Product", customer: "Nana Owusu", title: "Water filtration system (2 units)", budget: 2500, destination: "Tema port", priority: "Normal", source: "Website", date: "2026-12-18", assignee: "Ama Sales", status: "Under Review" },
   { id: "REQ-1039", type: "Shipping", customer: "Nana Owusu", title: "40ft container, Houston to Tema", budget: 5000, destination: "Tema port", priority: "High", source: "WhatsApp", date: "2026-12-17", assignee: "Ama Sales", status: "Quotation Sent" },
   { id: "REQ-1036", type: "Vehicle", customer: "Nana Owusu", title: "2018 Ford Explorer XLT", budget: 16500, destination: "Tema port", priority: "Normal", source: "Portal", date: "2026-12-15", assignee: "Ama Sales", status: "Information Required" },
-  { id: "REQ-1030", type: "Parts", customer: "Kwame Mensah", title: "Front bumper, Hyundai Elantra", budget: 700, destination: "Kotoka airport", priority: "Low", source: "Website", date: "2026-12-12", assignee: "Ama Sales", status: "Approved" },
+  { id: "REQ-1038", type: "Shipping", customer: "Kwame Mensah", title: "2 barrels + 3 boxes, Woodbridge to Kumasi", budget: 0, destination: "Tema port", priority: "Normal", source: "Portal", date: "2026-12-16", assignee: "Ama Sales", status: "Information Required" },
+  { id: "REQ-1030", type: "Parts", customer: "Kwame Mensah", title: "Front bumper, Hyundai Elantra", budget: 0, destination: "Kotoka airport", priority: "Low", source: "Website", date: "2026-12-12", assignee: "Ama Sales", status: "Approved" },
   { id: "REQ-1021", type: "Vehicle", customer: "Esi Appiah", title: "2016 Lexus RX 350", budget: 9500, destination: "Takoradi port", priority: "Normal", source: "Website", date: "2026-11-30", assignee: "Ama Sales", status: "Quotation Sent" },
 ];
 
 export const quotations = [
   { id: "Q-2201", request: "REQ-1039", customer: "Nana Owusu", item: "40ft container, Houston to Tema", itemCost: 3900, shipping: 650, fee: 300, total: 4850, created: "2026-12-17", expires: "2026-12-28", status: "Sent" },
-  { id: "Q-2198", request: "REQ-1030", customer: "Kwame Mensah", item: "Hyundai Elantra front bumper", itemCost: 380, shipping: 190, fee: 50, total: 620, created: "2026-12-13", expires: "2026-12-25", status: "Approved" },
+  { id: "Q-2199", request: "REQ-1041", customer: "Esi Appiah", item: "Honda CR-V engine (used, tested)", supplier: "Midwest Engine Recyclers (demo)", supplierLink: "https://example.com/listing/cr-v-engine", purchaseCost: 750, margin: 150, itemCost: 900, shipping: 300, fee: 50, total: 1250, created: "2026-12-19", expires: "2026-12-26", status: "Sent" },
+  { id: "Q-2198", request: "REQ-1030", customer: "Kwame Mensah", item: "Hyundai Elantra front bumper", supplier: "Eastern Auto Supply (demo)", supplierLink: "https://example.com/part/elantra-bumper", purchaseCost: 300, margin: 80, itemCost: 380, shipping: 190, fee: 50, total: 620, created: "2026-12-13", expires: "2026-12-25", status: "Approved" },
   { id: "Q-2190", request: "REQ-1021", customer: "Esi Appiah", item: "2016 Lexus RX 350", itemCost: 7600, shipping: 1200, fee: 400, total: 9200, created: "2026-11-30", expires: "2026-12-10", status: "Expired" },
 ];
 
 export const orders = [
-  { id: "ORD-501", customer: "Kwame Mensah", item: "Hyundai Elantra bumper", source: "Parts supplier", total: 620, quotation: "Q-2198", invoice: "INV-3101", stage: "Purchased", created: "2026-12-14", assignee: "Ama Sales", status: "Active" },
-  { id: "ORD-498", customer: "Nana Owusu", item: "2017 Toyota RAV4", source: "Copart auction", total: 11400, quotation: "", invoice: "INV-3098", stage: "At warehouse", created: "2026-12-02", assignee: "Ama Sales", status: "Active" },
-  { id: "ORD-490", customer: "Esi Appiah", item: "Honda Accord transmission", source: "Parts supplier", total: 1850, quotation: "", invoice: "INV-3090", stage: "Exported", created: "2026-11-25", assignee: "Ama Sales", status: "Active" },
+  { id: "ORD-501", customer: "Kwame Mensah", item: "Hyundai Elantra bumper", source: "Sinai CargoWave sourcing", supplier: "Eastern Auto Supply (demo)", supplierLink: "https://example.com/part/elantra-bumper", purchaseCost: 300, margin: 80, total: 620, quotation: "Q-2198", invoice: "INV-3101", stage: "Purchased", created: "2026-12-14", assignee: "Ama Sales", status: "Active" },
+  { id: "ORD-498", customer: "Nana Owusu", item: "2017 Toyota RAV4", source: "Auction (Copart)", total: 11400, quotation: "", invoice: "INV-3098", stage: "At warehouse", created: "2026-12-02", assignee: "Ama Sales", status: "Active" },
+  { id: "ORD-490", customer: "Esi Appiah", item: "Honda Accord transmission", source: "Sinai CargoWave sourcing", supplier: "Southern Transmission Parts (demo)", supplierLink: "", purchaseCost: 1300, margin: 250, total: 1850, quotation: "", invoice: "INV-3090", stage: "Exported", created: "2026-11-25", assignee: "Ama Sales", status: "Active" },
 ];
 
 export const invoices = [
@@ -44,13 +48,13 @@ export const warehouse = [
   { id: "W-771", customer: "Nana Owusu", category: "Vehicle", item: "2017 Toyota RAV4", ref: "VIN 2T3WFREV7HW301122", weight: "1,540 kg", dims: "4.6 x 1.8 x 1.7 m", location: "Yard B-04", received: "2026-12-16", free: 30, condition: "Good", photos: 12, shipment: "", status: "In stock" },
   { id: "W-770", customer: "Esi Appiah", category: "Part", item: "Honda Accord transmission", ref: "TRK 1Z999AA10123456784", weight: "78 kg", dims: "0.8 x 0.6 x 0.5 m", location: "Rack A-12", received: "2026-12-11", free: 30, condition: "Tested", photos: 5, shipment: "SHP-880", status: "Shipped" },
   { id: "W-769", customer: "Kwame Mensah", category: "Part", item: "Hyundai Elantra bumper", ref: "TRK 9400111899223344556", weight: "12 kg", dims: "1.6 x 0.5 x 0.4 m", location: "Rack C-03", received: "2026-12-18", free: 30, condition: "New", photos: 4, shipment: "", status: "In stock" },
-  { id: "W-768", customer: "Nana Owusu", category: "Cargo", item: "4 boxes, household goods", ref: "TRK 1Z999AA10987654321", weight: "96 kg", dims: "4 x 0.6 x 0.5 m", location: "Floor D-01", received: "2026-12-09", free: 30, condition: "Good", photos: 3, shipment: "SHP-879", status: "Shipped" },
+  { id: "W-768", customer: "Nana Owusu", category: "Boxes", item: "4 boxes, household goods", ref: "TRK 1Z999AA10987654321", weight: "96 kg", dims: "4 x 0.6 x 0.5 m", location: "Floor D-01", received: "2026-12-09", free: 30, condition: "Good", photos: 3, shipment: "SHP-879", status: "Shipped" },
 ];
 
 export const shipments = [
-  { id: "SHP-880", mode: "Ocean", carrier: "Maersk", route: "Houston to Tema", ref: "MSKU 482930", etd: "2026-12-18", eta: "2027-01-14", stage: "In Transit" },
+  { id: "SHP-880", mode: "Ocean – Shared container", carrier: "Maersk", route: "Houston to Tema", ref: "MSKU 482930", etd: "2026-12-18", eta: "2027-01-14", stage: "In Transit" },
   { id: "SHP-879", mode: "Air", carrier: "Delta Cargo", route: "Atlanta to Accra", ref: "AWB 176-4521", etd: "2026-12-20", eta: "2026-12-24", stage: "Dispatched" },
-  { id: "SHP-875", mode: "Container", carrier: "MSC", route: "Baltimore to Tema", ref: "TGHU 771120", etd: "2026-11-20", eta: "2026-12-21", stage: "Customs / Delivery" },
+  { id: "SHP-875", mode: "Ocean – Full container (40ft)", carrier: "MSC", route: "Baltimore to Tema", ref: "TGHU 771120", etd: "2026-11-20", eta: "2026-12-21", stage: "Customs / Delivery" },
 ];
 
 export const documents = [
@@ -91,14 +95,51 @@ export const activity = [
   { who: "Ama Sales", what: "sent quotation Q-2201 to Nana Owusu", when: "10 min ago" },
   { who: "Kofi Warehouse", what: "checked in W-769 (Hyundai Elantra bumper)", when: "1 h ago" },
   { who: "Efua Accounts", what: "confirmed payment of $300 for INV-3101", when: "3 h ago" },
-  { who: "System", what: "new customer account created: Yaw Boateng", when: "Yesterday" },
+  { who: "System", what: "new customer signed up: Yaw Boateng (waiting for email activation)", when: "Yesterday" },
 ];
 
+// Extra details per request, as the customer sent them from the website or portal.
+// files = photos / documents the customer attached (stored by the backend later).
 export const requestDetail = {
   "REQ-1042": {
-    fields: [["Vehicle spec", "2019 Toyota Camry SE, low mileage, clean title"], ["Preferred source", "Copart / IAA"], ["Notes", "Prefers low mileage, clean title"]],
+    fields: [["Vehicle spec", "2019 Toyota Camry SE, low mileage, clean title"], ["Buy from", "U.S. dealership (recommended)"], ["Listing link", "cars.com/vehicledetail/…"], ["Notes", "Prefers low mileage, clean title"]],
+    files: ["Listing screenshot.png"],
     history: [{ status: "New", when: "2026-12-20 09:12", by: "Customer" }],
     messages: [{ from: "customer", who: "Kwame Mensah", text: "Hello, I would like this car. Budget is $14,000.", when: "09:12" }],
+  },
+  "REQ-1041": {
+    fields: [["Vehicle VIN", "2HKRW2H8•••••••••"], ["Part description", "Used engine, 2.4L, for Honda CR-V"], ["Preferred condition", "Used – tested"], ["Quantity", "1"]],
+    files: ["engine-bay.jpg", "vin-plate.jpg"],
+    history: [{ status: "New", when: "2026-12-19 08:30", by: "Customer" }, { status: "Under Review", when: "2026-12-19 10:05", by: "Ama Sales" }],
+    messages: [],
+  },
+  "REQ-1040": {
+    fields: [["Product", "Whole-house water filtration system"], ["Category", "Filtration systems"], ["Brand / model", "10 GPM, 3-stage"], ["Quantity", "2"]],
+    files: ["Spec sheet.pdf"],
+    history: [{ status: "New", when: "2026-12-18 16:20", by: "Customer" }, { status: "Under Review", when: "2026-12-19 09:00", by: "Ama Sales" }],
+    messages: [],
+  },
+  "REQ-1039": {
+    fields: [["What are you shipping?", "Full container (40ft)"], ["Shipping method", "Ocean – Full container (20ft / 40ft)"], ["Pickup", "Houston, TX"]],
+    files: ["Packing list.xlsx"],
+    history: [], messages: [],
+  },
+  "REQ-1038": {
+    fields: [["What are you shipping?", "Barrels + boxes"], ["Packages", "2 barrels, 3 boxes"], ["Shipping method", "Ocean – Shared container"], ["Pickup", "Woodbridge, VA"]],
+    files: [], history: [], messages: [],
+  },
+  "REQ-1036": {
+    fields: [["Buy from", "Auction – Copart / IAA"], ["Listing link", "copart.com/lot/…"]],
+    files: [], history: [], messages: [],
+  },
+  "REQ-1030": {
+    fields: [["Vehicle VIN", "5NPD84LF•••••••••"], ["Part description", "Front bumper cover, Hyundai Elantra"], ["Preferred condition", "New"], ["Quantity", "1"]],
+    files: ["damaged-bumper.jpg"],
+    history: [], messages: [],
+  },
+  "REQ-1021": {
+    fields: [["Buy from", "U.S. dealership (recommended)"], ["Listing link", "autotrader.com/cars-for-sale/…"]],
+    files: [], history: [], messages: [],
   },
 };
 

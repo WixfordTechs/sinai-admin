@@ -2,6 +2,8 @@ import { requestFlow, purchaseStages, shipmentStages } from "./data/mock.js";
 
 // Add-form fields and status choices per section.
 // field: [key, label, type, options?]   type: text | number | date | select
+// Shipping options offered on the website (barrels, boxes, cargo, vehicles, full containers).
+export const SHIP_MODES = ["Ocean – Shared container", "Ocean – Full container (20ft)", "Ocean – Full container (40ft)", "Ocean – RoRo", "Air"];
 const today = () => new Date().toISOString().slice(0, 10);
 const inDays = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 
@@ -9,7 +11,7 @@ export const forms = {
   "/requests": {
     prefix: "REQ-", start: 1043, statusOptions: requestFlow,
     fields: [
-      ["type", "Type", "select", ["Vehicle", "Parts", "Shipping"]], ["customer", "Customer", "text"], ["title", "Request (what does the customer need?)", "text"],
+      ["type", "Type", "select", ["Vehicle", "Parts", "Product", "Shipping"]], ["customer", "Customer", "text"], ["title", "Request (what does the customer need?)", "text"],
       ["budget", "Customer budget (USD)", "number"], ["destination", "Destination", "select", ["Tema port", "Takoradi port", "Kotoka airport", "Other"]],
       ["priority", "Priority", "select", ["High", "Normal", "Low"]], ["source", "How did it arrive?", "select", ["Website", "Portal", "WhatsApp", "Phone", "Email"]], ["assignee", "Assigned to", "text"],
     ],
@@ -19,7 +21,8 @@ export const forms = {
     prefix: "Q-", start: 2202, statusOptions: ["Draft", "Sent", "Approved", "Expired"],
     fields: [
       ["request", "Request ID", "text"], ["customer", "Customer", "text"], ["item", "Item or service", "text"],
-      ["itemCost", "Item cost (USD)", "number"], ["shipping", "Shipping cost (USD)", "number"], ["fee", "Service fee (USD)", "number"], ["expires", "Valid until", "date"],
+      ["supplier", "Supplier (admin only, parts)", "text"], ["purchaseCost", "Purchase cost (USD, admin only)", "number"], ["margin", "Margin (USD, admin only)", "number"],
+      ["itemCost", "Item price to customer (USD) – leave empty to use cost + margin", "number"], ["shipping", "Shipping cost (USD)", "number"], ["fee", "Service fee (USD)", "number"], ["expires", "Valid until", "date"],
     ],
     defaults: () => ({ status: "Draft", created: today(), expires: inDays(7) }),
   },
@@ -31,12 +34,12 @@ export const forms = {
   },
   "/warehouse": {
     prefix: "W-", start: 772, statusOptions: ["In stock", "Shipped"],
-    fields: [["category", "Category", "select", ["Vehicle", "Part", "Cargo"]], ["customer", "Customer", "text"], ["item", "Item", "text"], ["ref", "VIN / Tracking no.", "text"], ["weight", "Weight (e.g. 78 kg)", "text"], ["dims", "Dimensions (L x W x H)", "text"], ["location", "Storage location (e.g. Rack A-12)", "text"], ["condition", "Condition", "select", ["New", "Good", "Tested", "Damaged"]], ["photos", "Number of photos", "number"], ["free", "Free storage days", "number"]],
+    fields: [["category", "Category", "select", ["Vehicle", "Part", "Product", "Barrels", "Boxes", "Cargo"]], ["customer", "Customer", "text"], ["item", "Item", "text"], ["ref", "VIN / Tracking no.", "text"], ["weight", "Weight (e.g. 78 kg)", "text"], ["dims", "Dimensions (L x W x H)", "text"], ["location", "Storage location (e.g. Rack A-12)", "text"], ["condition", "Condition", "select", ["New", "Good", "Tested", "Damaged"]], ["photos", "Number of photos", "number"], ["free", "Free storage days", "number"]],
     defaults: () => ({ received: today(), shipment: "", status: "In stock" }),
   },
   "/shipments": {
     prefix: "SHP-", start: 881, statusOptions: shipmentStages,
-    fields: [["mode", "Mode", "select", ["Ocean", "Air", "Container", "RoRo"]], ["carrier", "Carrier / airline", "text"], ["route", "Route (e.g. Houston to Tema)", "text"], ["ref", "Container / AWB", "text"], ["etd", "Departure date", "date"], ["eta", "Expected arrival", "date"]],
+    fields: [["mode", "Mode", "select", SHIP_MODES], ["carrier", "Carrier / airline", "text"], ["route", "Route (e.g. Houston to Tema)", "text"], ["ref", "Container / AWB", "text"], ["etd", "Departure date", "date"], ["eta", "Expected arrival", "date"]],
     defaults: () => ({ stage: "Received" }),
   },
   "/documents": {

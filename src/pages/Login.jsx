@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { signIn } from "../auth.js";
 import { shipmentStages } from "../data/mock.js";
 import Brand from "../components/Brand.jsx";
+import { SITE_URL } from "../components/Layout.jsx";
 
 export default function Login() {
   const nav = useNavigate();
@@ -27,7 +28,7 @@ export default function Login() {
             {shipmentStages.map((s, i) => <li key={s}><span>{i + 1}</span>{s}</li>)}
           </ol>
         </div>
-        <a href="http://localhost:3000" className="auth-back">← Back to website</a>
+        <a href={SITE_URL} className="auth-back">← Back to website</a>
       </section>
 
       <section className="auth-main">

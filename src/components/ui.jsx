@@ -11,9 +11,9 @@ export function Head({ title, text, action }) {
   );
 }
 
-export function Card({ title, action, children }) {
+export function Card({ title, action, children, className = "" }) {
   return (
-    <div className="p-card">
+    <div className={`p-card ${className}`}>
       {(title || action) && <div className="p-card-head"><h3 className="h6">{title}</h3>{action}</div>}
       {children}
     </div>

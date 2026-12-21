@@ -5,6 +5,9 @@ import { signOut } from "../auth.js";
 import Brand from "./Brand.jsx";
 import { searchAll } from "../search.js";
 
+// Public website address. Set VITE_SITE_URL when deploying (e.g. https://sinai-cargowave.vercel.app).
+export const SITE_URL = import.meta.env.VITE_SITE_URL || "http://localhost:3000";
+
 const initials = (n) => n.split(" ").map((w) => w[0]).slice(0, 2).join("");
 
 export default function Layout({ user }) {
@@ -28,7 +31,7 @@ export default function Layout({ user }) {
           ))}
         </nav>
         <div className="p-side-foot">
-          <a href="http://localhost:3000" target="_blank" rel="noreferrer">View website ↗</a>
+          <a href={SITE_URL} target="_blank" rel="noreferrer">View website ↗</a>
           <a href="#signout" onClick={(e) => { e.preventDefault(); signOut(); nav("/login"); }}>Sign out</a>
         </div>
       </aside>
@@ -51,6 +54,7 @@ export default function Layout({ user }) {
             <div><b>{user.name}</b><small>{user.role}</small></div>
           </div>
         </header>
+        <p className="p-demo" role="note"><b>Demo preview:</b> all customers, requests, orders and payments here are sample data. Changes are saved in this browser only until the backend is connected.</p>
         <Outlet />
       </main>
     </div>

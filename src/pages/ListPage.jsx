@@ -81,7 +81,10 @@ export default function ListPage({ section, user }) {
     const used = rows.map((r) => Number(String(r[columns[0][0]]).replace(cfg.prefix, ""))).filter(Number.isFinite);
     const next = Math.max(cfg.start, ...used.map((u) => u + 1));
     const row = { [columns[0][0]]: cfg.prefix + next, ...cfg.defaults(user), ...form };
-    if (path === "/quotations") { row.itemCost = Number(row.itemCost || 0); row.shipping = Number(row.shipping || 0); row.fee = Number(row.fee || 0); row.total = row.itemCost + row.shipping + row.fee; }
+    if (path === "/quotations") {
+      // Parts: the customer's item price is purchase cost + margin unless staff typed a price.
+      if (row.purchaseCost !== undefined && row.purchaseCost !== "") { row.purchaseCost = Number(row.purchaseCost); row.margin = Number(row.margin || 0); if (row.itemCost === undefined || row.itemCost === "") row.itemCost = row.purchaseCost + row.margin; }
+      row.itemCost = Number(row.itemCost || 0); row.shipping = Number(row.shipping || 0); row.fee = Number(row.fee || 0); row.total = row.itemCost + row.shipping + row.fee; }
     if (path === "/requests") row.budget = Number(row.budget || 0);
     if (path === "/warehouse") { row.photos = Number(row.photos || 0); row.free = Number(row.free || 30); }
     if (row.total) row.total = Number(row.total);
@@ -98,7 +101,7 @@ export default function ListPage({ section, user }) {
         </select>
       ) : <Badge value={r[key]} />;
     }
-    if (kind === "usd") return usd(r[key]);
+    if (kind === "usd") return r[key] === undefined || r[key] === "" || ((key === "budget" || key === "margin") && !Number(r[key])) ? "-" : usd(r[key]);
     if (kind === "tag") return <Badge value={r[key]} />;
     if (kind === "num") return Number(r[key]).toLocaleString("en-US");
     if (kind === "ghs") return "GH₵" + Math.round(r.total * getSettings().rate).toLocaleString("en-US");

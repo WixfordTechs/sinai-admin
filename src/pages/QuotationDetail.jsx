@@ -19,6 +19,7 @@ export default function QuotationDetail({ user }) {
   const [price, setPrice] = useState(null);
   const [note, setNote] = useState("");
   const [notice, setNotice] = useState("");
+  const [src, setSrc] = useState(null); // sourcing editor (admin only)
 
   if (!q) return <div className="p-body" style={{ paddingTop: 32 }}><p className="body">Quotation not found.</p><Link className="p-link" to="/quotations">← Back to quotations</Link></div>;
 
@@ -53,6 +54,15 @@ export default function QuotationDetail({ user }) {
   };
   const addNote = (e) => { e.preventDefault(); if (!note.trim()) return; patch({ notes: [...(q.notes || []), note] }); setNote(""); };
 
+  // Auto parts are sourced and bought by Sinai: supplier, purchase cost and margin stay in the admin panel.
+  // The customer only ever sees the item price (cost + margin), shipping, fee and total.
+  const sourced = request?.type === "Parts" || q.purchaseCost !== undefined;
+  const marginPct = q.purchaseCost ? Math.round((Number(q.margin || 0) / Number(q.purchaseCost)) * 100) : null;
+  const saveSourcing = () => {
+    const cost = Number(src.purchaseCost || 0), margin = Number(src.margin || 0), itemCost = cost + margin;
+    patch({ supplier: src.supplier, supplierLink: src.supplierLink, purchaseCost: cost, margin, itemCost, total: itemCost + Number(q.shipping || 0) + Number(q.fee || 0) }, `Sourcing updated: cost ${usd(cost)} + margin ${usd(margin)} = item price ${usd(itemCost)}`);
+    setSrc(null);
+  };
   const step = FLOW.indexOf(q.status === "Expired" ? "Sent" : q.status);
   const vsBudget = request?.budget ? Math.round(((q.total - request.budget) / request.budget) * 100) : null;
 
@@ -76,7 +86,9 @@ export default function QuotationDetail({ user }) {
 
       <div className="p-stats no-print">
         <Stat icon="money" tone="blue" label="Quote total" value={usd(q.total)} sub={`GH₵${Math.round(q.total * rate).toLocaleString("en-US")}`} />
-        <Stat icon="inbox" tone="teal" label="Customer budget" value={request?.budget ? usd(request.budget) : "-"} sub={vsBudget === null ? "no budget given" : vsBudget > 0 ? `quote is ${vsBudget}% over budget` : `quote is ${-vsBudget}% under budget`} />
+        {sourced
+          ? <Stat icon="inbox" tone="teal" label="Margin (admin only)" value={q.purchaseCost !== undefined ? usd(q.margin || 0) : "-"} sub={marginPct === null ? "add purchase cost below" : `${marginPct}% on purchase cost`} />
+          : <Stat icon="inbox" tone="teal" label="Customer budget" value={request?.budget ? usd(request.budget) : "-"} sub={vsBudget === null ? "no budget given" : vsBudget > 0 ? `quote is ${vsBudget}% over budget` : `quote is ${-vsBudget}% under budget`} />}
         <Stat icon="clock" tone="orange" label="Valid until" value={q.expires} sub={q.status === "Approved" ? "approved" : q.expires < new Date().toISOString().slice(0, 10) ? "validity has passed" : "still valid"} />
         <Stat icon="box" tone="navy" label="Order" value={order ? order.id : "-"} sub={order ? order.stage : "not created yet"} to={order ? `/orders/${order.id}` : undefined} />
       </div>
@@ -96,19 +108,43 @@ export default function QuotationDetail({ user }) {
         </div>
 
         <div className="p-col no-print">
+          {sourced && (
+            <Card title="Sourcing" className="p-internal" action={!src && q.status !== "Approved" && <button className="p-link" onClick={() => setSrc({ supplier: q.supplier || "", supplierLink: q.supplierLink || "", purchaseCost: q.purchaseCost ?? "", margin: q.margin ?? "" })}>Edit</button>}>
+              <span className="p-internal-tag">Admin only · never shown to the customer</span>
+              {src ? (
+                <div className="p-form">
+                  <label className="field">Supplier<input value={src.supplier} onChange={(e) => setSrc({ ...src, supplier: e.target.value })} placeholder="Supplier name" /></label>
+                  <label className="field">Supplier link<input value={src.supplierLink} onChange={(e) => setSrc({ ...src, supplierLink: e.target.value })} placeholder="https://…" /></label>
+                  <label className="field">Purchase cost (USD)<input type="number" min="0" value={src.purchaseCost} onChange={(e) => setSrc({ ...src, purchaseCost: e.target.value })} /></label>
+                  <label className="field">Margin (USD)<input type="number" min="0" value={src.margin} onChange={(e) => setSrc({ ...src, margin: e.target.value })} /></label>
+                  <p className="small">Item price to customer: {usd(Number(src.purchaseCost || 0) + Number(src.margin || 0))}</p>
+                  <div className="p-actions"><button className="p-btn" onClick={saveSourcing}>Save sourcing</button><button className="p-btn ghost" onClick={() => setSrc(null)}>Cancel</button></div>
+                </div>
+              ) : (
+                <dl className="p-dl">
+                  <dt>Supplier</dt><dd>{q.supplier || "-"}</dd>
+                  <dt>Supplier link</dt><dd>{q.supplierLink ? <a className="p-link" href={q.supplierLink} target="_blank" rel="noreferrer">Open ↗</a> : "-"}</dd>
+                  <dt>Purchase cost</dt><dd>{q.purchaseCost !== undefined ? usd(q.purchaseCost) : "-"}</dd>
+                  <dt>Margin</dt><dd>{q.purchaseCost !== undefined ? `${usd(q.margin || 0)}${marginPct !== null ? ` (${marginPct}%)` : ""}` : "-"}</dd>
+                  <dt>Customer sees</dt><dd><b>{usd(q.itemCost)}</b> as the part price</dd>
+                </dl>
+              )}
+            </Card>
+          )}
+
           <Card title="Progress"><Stepper stages={FLOW} current={step} />{q.status === "Expired" && <p className="p-ok" style={{ color: "#a12828" }}>This quotation expired on {q.expires}.</p>}</Card>
 
           {q.status === "Draft" && (
             <Card title="Pricing" action={!price && <button className="p-link" onClick={() => setPrice({ itemCost: q.itemCost, shipping: q.shipping, fee: q.fee })}>Edit</button>}>
               {price ? (
                 <div className="p-form">
-                  {[["itemCost", "Item cost (USD)"], ["shipping", "Shipping (USD)"], ["fee", "Service fee (USD)"]].map(([k, label]) => (
+                  {[...(sourced ? [] : [["itemCost", "Item price (USD)"]]), ["shipping", "Shipping (USD)"], ["fee", "Service fee (USD)"]].map(([k, label]) => (
                     <label key={k} className="field">{label}<input type="number" min="0" value={price[k]} onChange={(e) => setPrice({ ...price, [k]: e.target.value })} /></label>
                   ))}
                   <p className="small">New total {usd(total(price))}</p>
                   <div className="p-actions"><button className="p-btn" onClick={savePrice}>Save prices</button><button className="p-btn ghost" onClick={() => setPrice(null)}>Cancel</button></div>
                 </div>
-              ) : <p className="body">Edit the item, shipping and fee before sending. Sent quotations can be duplicated to revise them.</p>}
+              ) : <p className="body">{sourced ? "The part price comes from the Sourcing card (cost + margin). Edit shipping and fee here." : "Edit the item, shipping and fee before sending."} Sent quotations can be duplicated to revise them.</p>}
             </Card>
           )}
 

@@ -80,7 +80,7 @@ export default function Dashboard({ user }) {
           <Stat to="/orders" icon="box" tone="navy" label="Active orders" value={orders.length} sub={`${usd(orders.reduce((s, o) => s + Number(o.total), 0))} value`} />
           <Stat to="/customers" icon="users" tone="teal" label="Customers" value={customers.length} sub={`${customers.filter((c) => c.status === "Active").length} active`} />
           <Stat to="/warehouse" icon="warehouse" tone="gold" label="Items in warehouse" value={inStock.length} sub={`${inStock.reduce((s, w) => s + kg(w.weight), 0).toLocaleString("en-US")} kg`} />
-          <Stat to="/shipments" icon="truck" tone="blue" label="Active shipments" value={active.length} sub={`${active.filter((s) => s.mode === "Ocean" || s.mode === "Container").length} sea, ${active.filter((s) => s.mode === "Air").length} air`} />
+          <Stat to="/shipments" icon="truck" tone="blue" label="Active shipments" value={active.length} sub={`${active.filter((s) => String(s.mode).startsWith("Ocean")).length} sea, ${active.filter((s) => s.mode === "Air").length} air`} />
           <Stat to="/messages" icon="chat" tone="red" label="Unread messages" value={unread} sub={`${messages.length} conversations`} />
           <Stat to="/documents" icon="doc" tone="green" label="Documents" value={loadRows("/documents", d.documents).length} sub="uploaded" />
         </div>

@@ -19,17 +19,20 @@ export default function Customers() {
     return { billed: mine.reduce((s, i) => s + i.amount, 0), owed: mine.reduce((s, i) => s + i.amount - i.paid, 0) };
   };
 
+  // Sign-up flow: customer registers on the website → "Pending activation" until they click the email link
+  // (or staff activate the account here) → "Active". Active accounts can be suspended and reactivated.
   const toggle = (c) => setList(list.map((x) => (x.id === c.id ? { ...x, status: x.status === "Active" ? "Suspended" : "Active" } : x)));
+  const pending = list.filter((c) => c.status === "Pending activation").length;
 
   const shown = list.filter((c) => JSON.stringify(c).toLowerCase().includes(q.toLowerCase()));
   const totalBilled = invoices.reduce((s, i) => s + i.amount, 0);
 
   return (
     <>
-      <Head title="Customers" text="Customers sign up on the website by themselves. Here you can see their activity and suspend or reactivate accounts." />
+      <Head title="Customers" text="Customers sign up on the website and activate their account from the email link we send. Here you can activate pending accounts, and suspend or reactivate accounts." />
       <div className="p-body">
         <div className="p-stats">
-          <Stat icon="users" tone="blue" label="Customers" value={list.length} sub={`${list.filter((c) => c.status === "Active").length} active, ${list.filter((c) => c.status === "Suspended").length} suspended`} />
+          <Stat icon="users" tone="blue" label="Customers" value={list.length} sub={`${list.filter((c) => c.status === "Active").length} active, ${pending} pending activation, ${list.filter((c) => c.status === "Suspended").length} suspended`} />
           <Stat icon="clock" tone="orange" label="New this month" value={list.filter((c) => c.joined >= new Date().toISOString().slice(0, 8) + "01").length} sub="joined since the 1st" />
           <Stat icon="doc" tone="teal" label="Total billed" value={usd(totalBilled)} sub={`${usd(totalBilled / (list.filter((c) => c.status === "Active").length || 1))} per active customer`} />
           <Stat icon="inbox" tone="navy" label="Requests per customer" value={(requests.length / (list.length || 1)).toFixed(1)} sub={`${requests.length} requests, ${orders.length} orders`} />
@@ -52,7 +55,7 @@ export default function Customers() {
                       <td>{orders.filter((o) => o.customer === c.name).length}</td>
                       <td>{usd(m.billed)}</td><td className={m.owed > 0 ? "p-warn" : ""}>{usd(m.owed)}</td>
                       <td><Badge value={c.status} /></td>
-                      <td><button className="p-btn ghost sm" onClick={() => toggle(c)}>{c.status === "Active" ? "Suspend" : "Activate"}</button></td>
+                      <td><button className={`p-btn sm ${c.status === "Pending activation" ? "" : "ghost"}`} onClick={() => toggle(c)}>{c.status === "Active" ? "Suspend" : c.status === "Pending activation" ? "Activate now" : "Reactivate"}</button></td>
                     </tr>
                   );
                 })}
