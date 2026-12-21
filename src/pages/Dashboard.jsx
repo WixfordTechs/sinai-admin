@@ -6,6 +6,9 @@ import { HBars, Progress, SegBar, TrendChart } from "../components/charts.jsx";
 
 const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const kg = (w) => parseFloat(String(w || "0").replace(/,/g, "")) || 0;
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const REQ_TYPES = [["Vehicle", "var(--v1)", "#ffffff"], ["Parts", "var(--v2)"], ["Product", "var(--v4)"], ["Shipping", "var(--v3)"]];
+const WH_CATS = [["Vehicle", "var(--v1)", "#ffffff"], ["Part", "var(--v2)"], ["Product", "var(--v4)"], ["Barrels", "var(--v3)"], ["Boxes", "#7b61c9", "#ffffff"], ["Cargo", "#5f6b7a", "#ffffff"]];
 const countBy = (items, stages, pick) => stages.map((s) => ({ label: s, value: items.filter((i) => pick(i) === s).length }));
 
 export default function Dashboard({ user }) {
@@ -36,7 +39,7 @@ export default function Dashboard({ user }) {
       <div className="p-body">
         {(newReq > 0 || overdue.length > 0) && (
           <div className="p-alert">
-            <span><b>{newReq}</b> new request(s) · <b>{overdue.length}</b> overdue invoice(s) · <b>{unread}</b> unread message(s)</span>
+            <span><b>{newReq}</b> new request{newReq === 1 ? "" : "s"} · <b>{overdue.length}</b> overdue invoice{overdue.length === 1 ? "" : "s"} · <b>{unread}</b> unread message{unread === 1 ? "" : "s"}</span>
             <Link className="p-link" to="/requests">Open requests →</Link>
           </div>
         )}
@@ -99,18 +102,15 @@ export default function Dashboard({ user }) {
 
         <div className="p-2grid">
           <Card title="Requests by type">
-            <SegBar tall parts={[
-              { label: "Vehicle", value: requests.filter((r) => r.type === "Vehicle").length, color: "var(--v1)", ink: "#ffffff" },
-              { label: "Parts", value: requests.filter((r) => r.type === "Parts").length, color: "var(--v2)" },
-              { label: "Shipping", value: requests.filter((r) => r.type === "Shipping").length, color: "var(--v3)" },
-            ]} />
+            <SegBar tall parts={REQ_TYPES.map(([t, color, ink]) => ({ label: t, value: requests.filter((r) => r.type === t).length, color, ink }))} />
           </Card>
           <Card title="Warehouse stock by category">
-            <SegBar tall format={(v) => `${v.toLocaleString("en-US")} kg`} parts={[
-              { label: "Vehicle", value: inStock.filter((w) => w.category === "Vehicle").reduce((s, w) => s + kg(w.weight), 0), color: "var(--v1)", ink: "#ffffff" },
-              { label: "Part", value: inStock.filter((w) => w.category === "Part").reduce((s, w) => s + kg(w.weight), 0), color: "var(--v2)" },
-              { label: "Cargo", value: inStock.filter((w) => w.category === "Cargo").reduce((s, w) => s + kg(w.weight), 0), color: "var(--v3)" },
-            ]} />
+            {inStock.length ? (
+              <SegBar tall format={(v) => `${v.toLocaleString("en-US")} kg`} parts={[
+                ...WH_CATS.filter(([c]) => inStock.some((w) => w.category === c)),
+                ...[...new Set(inStock.map((w) => w.category))].filter((c) => !WH_CATS.some(([k]) => k === c)).map((c) => [c || "Other", "#a0a7b0"]),
+              ].map(([c, color, ink]) => ({ label: c, value: inStock.filter((w) => (w.category || "Other") === c).reduce((s, w) => s + kg(w.weight), 0), color, ink }))} />
+            ) : <p className="body">No items in stock right now.</p>}
           </Card>
         </div>
 
@@ -160,10 +160,10 @@ export default function Dashboard({ user }) {
           <div className="p-col">
             <Card title="Needs attention">
               <ul className="p-notes">
-                <li>{newReq} new request(s) to review</li>
-                <li>{overdue.length} overdue invoice(s), {usd(overdueBalance)} unpaid</li>
-                <li>{unread} unread customer message(s)</li>
-                <li>{quotations.filter((q) => q.status === "Expired").length} expired quotation(s)</li>
+                <li>{plural(newReq, "new request")} to review</li>
+                <li>{plural(overdue.length, "overdue invoice")}, {usd(overdueBalance)} unpaid</li>
+                <li>{plural(unread, "unread customer message")}</li>
+                <li>{plural(quotations.filter((q) => q.status === "Expired").length, "expired quotation")}</li>
               </ul>
             </Card>
             <Card title="Next arrivals">
