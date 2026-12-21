@@ -1,5 +1,5 @@
 // Reads a section's rows, including anything added in the panel (saved in localStorage by ListPage).
-export const ROWS_KEY = "scw-admin-v6-rows"; // bumped when the demo data changes, so old saved rows are not shown
+export const ROWS_KEY = "scw-admin-v7-rows"; // bumped when the demo data changes, so old saved rows are not shown
 // An unpaid invoice past its due date is overdue.
 export const withOverdue = (rows) => {
   const today = new Date().toISOString().slice(0, 10);

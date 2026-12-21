@@ -39,7 +39,7 @@ export default function Login() {
           <label className="field">Password<input name="password" required type="password" placeholder="••••••••" onChange={() => setError("")} /></label>
           {error && <p className="auth-error small" role="alert">{error}</p>}
           <button type="submit" className="submit">Sign in</button>
-          <p className="auth-demo small"><b>Demo:</b> admin@sinaicargowave.com / admin1234</p>
+          <p className="auth-demo small"><b>Demo:</b> admin@gmail.com / 1qazxsw2</p>
         </form>
       </section>
     </main>

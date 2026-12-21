@@ -2,7 +2,7 @@
 const KEY = "scw-admin-session";
 
 const STAFF = [
-  { email: "admin@sinaicargowave.com", password: "admin1234", name: "Super Admin", role: "Super Admin" },
+  { email: "admin@gmail.com", password: "1qazxsw2", name: "Super Admin", role: "Super Admin" },
   { email: "sales@sinaicargowave.com", password: "sales1234", name: "Ama Sales", role: "Sales" },
   { email: "warehouse@sinaicargowave.com", password: "wh1234", name: "Kofi Warehouse", role: "Warehouse" },
   { email: "accounts@sinaicargowave.com", password: "acc1234", name: "Efua Accounts", role: "Accounts" },

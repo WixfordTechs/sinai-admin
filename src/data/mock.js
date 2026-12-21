@@ -7,7 +7,7 @@ export const shipmentStages = ["Received", "Warehouse Processing", "Dispatched",
 
 
 export const customers = [
-  { id: "C-001", name: "Kwame Mensah", email: "kwame@example.com", phone: "+233 24 000 0000", city: "Accra", country: "Ghana", joined: "2026-06-12", orders: 3, status: "Active" },
+  { id: "C-001", name: "Kwame Mensah", email: "customer@gmail.com", phone: "+233 24 000 0000", city: "Accra", country: "Ghana", joined: "2026-06-12", orders: 3, status: "Active" },
   { id: "C-002", name: "Esi Appiah", email: "esi@example.com", phone: "+233 26 555 0101", city: "Takoradi", country: "Ghana", joined: "2026-08-03", orders: 1, status: "Active" },
   { id: "C-003", name: "Nana Owusu", email: "nana@example.com", phone: "+233 54 777 8899", city: "Tema", country: "Ghana", joined: "2026-03-21", orders: 5, status: "Active" },
   { id: "C-004", name: "Kojo Danso", email: "kojo@example.com", phone: "+233 24 222 3333", city: "Kumasi", country: "Ghana", joined: "2026-10-09", orders: 0, status: "Suspended" },
@@ -85,7 +85,7 @@ export const posts = [
 ];
 
 export const staff = [
-  { id: "S-1", name: "Super Admin", email: "admin@sinaicargowave.com", role: "Super Admin", lastLogin: "Today, 09:12", status: "Active" },
+  { id: "S-1", name: "Super Admin", email: "admin@gmail.com", role: "Super Admin", lastLogin: "Today, 09:12", status: "Active" },
   { id: "S-2", name: "Ama Sales", email: "sales@sinaicargowave.com", role: "Sales", lastLogin: "Today, 08:40", status: "Active" },
   { id: "S-3", name: "Kofi Warehouse", email: "warehouse@sinaicargowave.com", role: "Warehouse", lastLogin: "Yesterday, 17:05", status: "Active" },
   { id: "S-4", name: "Efua Accounts", email: "accounts@sinaicargowave.com", role: "Accounts", lastLogin: "Yesterday, 15:30", status: "Active" },
