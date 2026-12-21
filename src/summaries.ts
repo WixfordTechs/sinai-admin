@@ -1,5 +1,5 @@
-import * as d from "./data/mock.js";
-import { daysSince, getSettings, loadRows, storageFee } from "./store.js";
+import * as d from "./data/mock";
+import { daysSince, getSettings, loadRows, storageFee } from "./store";
 
 // Top-of-page summary cards for each list section. Each returns [{label, value, sub, icon, tone}].
 const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");

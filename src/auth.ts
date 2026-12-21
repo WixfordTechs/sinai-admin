@@ -17,6 +17,6 @@ export function signIn(email, password) {
 }
 
 export const getUser = () => {
-  try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; }
+  try { return JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch { return null; }
 };
 export const signOut = () => sessionStorage.removeItem(KEY);

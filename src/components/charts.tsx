@@ -8,7 +8,7 @@ const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const short = (n) => (n >= 1000 ? "$" + +(n / 1000).toFixed(1) + "k" : "$" + n);
 
 function useTip() {
-  const [tip, setTip] = useState(null);
+  const [tip, setTip] = useState<any>(null);
   const show = (e, content) => {
     const box = e.currentTarget.closest(".viz").getBoundingClientRect();
     setTip({ x: e.clientX - box.left, y: e.clientY - box.top, content });
@@ -40,10 +40,10 @@ const Legend = ({ items }) => (
 );
 
 // ---------- Line + area trend ----------
-export function TrendChart({ months, series, format = usd }) {
+export function TrendChart({ months, series, format = usd }: { months: string[]; series: any[]; format?: (n: number) => string }) {
   const [table, setTable] = useState(false);
   const { tip, show, hide } = useTip();
-  const [hover, setHover] = useState(null);
+  const [hover, setHover] = useState<any>(null);
 
   const W = 720, H = 260, L = 48, R = 84, T = 14, B = 30;
   const n = months.length;
@@ -109,7 +109,7 @@ export function TrendChart({ months, series, format = usd }) {
 }
 
 // ---------- Ranked horizontal bars ----------
-export function HBars({ data, color = "var(--v1)", unit = "", max: forcedMax, format = (v) => v }) {
+export function HBars({ data, color = "var(--v1)", unit = "", max: forcedMax, format = (v: any) => v }: { data: any[]; color?: string; unit?: string; max?: number; format?: (v: any) => any }) {
   const { tip, show, hide } = useTip();
   const max = forcedMax || Math.max(1, ...data.map((d) => d.value));
   return (
@@ -133,7 +133,7 @@ export function HBars({ data, color = "var(--v1)", unit = "", max: forcedMax, fo
 }
 
 // ---------- Segmented bar (one whole split into parts) ----------
-export function SegBar({ parts, format = (v) => v, tall = false }) {
+export function SegBar({ parts, format = (v: any) => v, tall = false }: { parts: { label: string; value: number; color: string; ink?: string }[]; format?: (v: any) => any; tall?: boolean }) {
   const { tip, show, hide } = useTip();
   const total = parts.reduce((s, p) => s + p.value, 0) || 1;
   const live = parts.filter((p) => p.value > 0);
@@ -161,7 +161,7 @@ export function SegBar({ parts, format = (v) => v, tall = false }) {
 }
 
 // ---------- Single-number progress (one headline, no chart needed) ----------
-export function Progress({ value, total, label }) {
+export function Progress({ value, total, label }: { value: number; total: number; label?: string }) {
   const pct = total ? Math.round((value / total) * 100) : 0;
   return (
     <div className="viz-progress">

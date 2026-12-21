@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import * as d from "../data/mock.js";
-import { getSettings, loadRows, saveRows } from "../store.js";
-import { createInvoice } from "../flows.js";
-import { Badge, Card, Stepper } from "../components/ui.jsx";
+import * as d from "../data/mock";
+import { getSettings, loadRows, saveRows } from "../store";
+import { createInvoice } from "../flows";
+import { Badge, Card, Stepper } from "../components/ui";
 
 const usd = (n) => "$" + Number(n).toLocaleString("en-US");
 

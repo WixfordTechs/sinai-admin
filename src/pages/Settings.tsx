@@ -1,7 +1,7 @@
 import { useState } from "react";
-import * as d from "../data/mock.js";
-import { getSettings, saveSettings } from "../store.js";
-import { Badge, Card, Head } from "../components/ui.jsx";
+import * as d from "../data/mock";
+import { getSettings, saveSettings } from "../store";
+import { Badge, Card, Head } from "../components/ui";
 
 const ROLES = ["Super Admin", "Sales", "Warehouse", "Accounts"];
 const NOTIFY = [["newRequest", "New customer request arrives"], ["quoteApproved", "Customer approves a quotation"], ["paymentReceived", "A payment is recorded"], ["shipmentStage", "A shipment changes stage"], ["storageEnding", "An item's free storage is ending"]];
@@ -92,7 +92,7 @@ export default function Settings() {
           <div className="table-wrap">
             <table>
               <thead><tr><th>Section</th>{ROLES.map((r) => <th key={r}>{r}</th>)}</tr></thead>
-              <tbody>{d.roleAccess.map(([name, ...flags]) => <tr key={name}><td><b>{name}</b></td>{flags.map((f, i) => <td key={i}>{f ? "Yes" : "-"}</td>)}</tr>)}</tbody>
+              <tbody>{d.roleAccess.map(([name, ...flags]) => <tr key={String(name)}><td><b>{name}</b></td>{flags.map((f, i) => <td key={i}>{f ? "Yes" : "-"}</td>)}</tr>)}</tbody>
             </table>
           </div>
         </Card>

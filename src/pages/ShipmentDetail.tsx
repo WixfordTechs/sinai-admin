@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import * as d from "../data/mock.js";
-import { loadRows, saveRows } from "../store.js";
-import { Badge, Card, Stepper } from "../components/ui.jsx";
+import * as d from "../data/mock";
+import { loadRows, saveRows } from "../store";
+import { Badge, Card, Stepper } from "../components/ui";
 
 const kg = (w) => parseFloat(String(w || "0").replace(/,/g, "")) || 0;
 const stamp = () => new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });

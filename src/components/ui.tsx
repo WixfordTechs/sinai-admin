@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
-import Badge from "./Badge.jsx";
+import Badge from "./Badge";
 export { Badge };
 
-export function Head({ title, text, action }) {
+import type { CSSProperties, ReactNode } from "react";
+
+export function Head({ title, text, action }: { title: ReactNode; text?: ReactNode; action?: ReactNode }) {
   return (
     <div className="p-head">
       <div><h1 className="h4">{title}</h1>{text && <p className="body">{text}</p>}</div>
@@ -11,7 +13,7 @@ export function Head({ title, text, action }) {
   );
 }
 
-export function Card({ title, action, children, className = "" }) {
+export function Card({ title, action, children, className = "" }: { title?: ReactNode; action?: ReactNode; children?: ReactNode; className?: string }) {
   return (
     <div className={`p-card ${className}`}>
       {(title || action) && <div className="p-card-head"><h3 className="h6">{title}</h3>{action}</div>}
@@ -38,12 +40,12 @@ const ICONS = {
   plane: "M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z",
 };
 
-export const Icon = ({ name }) => (
+export const Icon = ({ name }: { name: string }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[name] || ICONS.box} /></svg>
 );
 
 // Stat card: label + icon tile, big number, small note. Pass "to" to make the whole card a link.
-export function Stat({ label, value, sub, icon, tone = "navy", to }) {
+export function Stat({ label, value, sub, icon, tone = "navy", to }: { label: ReactNode; value: ReactNode; sub?: ReactNode; icon: string; tone?: string; to?: string }) {
   const body = (
     <>
       <div className="p-stat-top"><span>{label}</span>{icon && <em className={`p-ico ${tone}`}><Icon name={icon} /></em>}</div>
@@ -54,9 +56,9 @@ export function Stat({ label, value, sub, icon, tone = "navy", to }) {
   return to ? <Link to={to} className="p-stat p-stat-link">{body}</Link> : <div className="p-stat">{body}</div>;
 }
 
-export function Stepper({ stages, current }) {
+export function Stepper({ stages, current }: { stages: string[]; current: number }) {
   return (
-    <ol className="p-steps" style={{ "--cols": stages.length }}>
+    <ol className="p-steps" style={{ "--cols": stages.length } as CSSProperties}>
       {stages.map((s, i) => <li key={s} className={i < current ? "done" : i === current ? "current" : ""}><i />{s}</li>)}
     </ol>
   );

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import * as d from "../data/mock.js";
-import { daysSince, getSettings, loadRows, saveRows, storageFee } from "../store.js";
-import { Badge, Card } from "../components/ui.jsx";
+import * as d from "../data/mock";
+import { daysSince, getSettings, loadRows, saveRows, storageFee } from "../store";
+import { Badge, Card } from "../components/ui";
 
 const usd = (n) => "$" + Number(n).toLocaleString("en-US");
 const CHECKS = [["photos", "Photos taken"], ["weight", "Weight and size checked"], ["damage", "Checked for damage"], ["papers", "Documents received (title / invoice)"]];
@@ -13,7 +13,7 @@ export default function WarehouseDetail({ user }) {
   const shipments = loadRows("/shipments", d.shipments);
   const item = items.find((w) => w.id === id);
 
-  const [pick, setPick] = useState([]);
+  const [pick, setPick] = useState<any[]>([]);
   const [ship, setShip] = useState("");
   const [note, setNote] = useState("");
   const [msg, setMsg] = useState("");

@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
-import * as d from "../data/mock.js";
-import { loadRows, daysSince, getSettings } from "../store.js";
-import { Badge, Card, Head, Stat } from "../components/ui.jsx";
-import { HBars, Progress, SegBar, TrendChart } from "../components/charts.jsx";
+import * as d from "../data/mock";
+import { loadRows, daysSince, getSettings } from "../store";
+import { Badge, Card, Head, Stat } from "../components/ui";
+import { HBars, Progress, SegBar, TrendChart } from "../components/charts";
 
 const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const kg = (w) => parseFloat(String(w || "0").replace(/,/g, "")) || 0;
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-const REQ_TYPES = [["Vehicle", "var(--v1)", "#ffffff"], ["Parts", "var(--v2)"], ["Product", "var(--v4)"], ["Shipping", "var(--v3)"]];
-const WH_CATS = [["Vehicle", "var(--v1)", "#ffffff"], ["Part", "var(--v2)"], ["Product", "var(--v4)"], ["Barrels", "var(--v3)"], ["Boxes", "#7b61c9", "#ffffff"], ["Cargo", "#5f6b7a", "#ffffff"]];
+const REQ_TYPES: [string, string, string?][] = [["Vehicle", "var(--v1)", "#ffffff"], ["Parts", "var(--v2)"], ["Product", "var(--v4)"], ["Shipping", "var(--v3)"]];
+const WH_CATS: [string, string, string?][] = [["Vehicle", "var(--v1)", "#ffffff"], ["Part", "var(--v2)"], ["Product", "var(--v4)"], ["Barrels", "var(--v3)"], ["Boxes", "#7b61c9", "#ffffff"], ["Cargo", "#5f6b7a", "#ffffff"]];
 const countBy = (items, stages, pick) => stages.map((s) => ({ label: s, value: items.filter((i) => pick(i) === s).length }));
 
 export default function Dashboard({ user }) {
@@ -108,7 +108,7 @@ export default function Dashboard({ user }) {
             {inStock.length ? (
               <SegBar tall format={(v) => `${v.toLocaleString("en-US")} kg`} parts={[
                 ...WH_CATS.filter(([c]) => inStock.some((w) => w.category === c)),
-                ...[...new Set(inStock.map((w) => w.category))].filter((c) => !WH_CATS.some(([k]) => k === c)).map((c) => [c || "Other", "#a0a7b0"]),
+                ...[...new Set<string>(inStock.map((w) => w.category))].filter((c) => !WH_CATS.some(([k]) => k === c)).map((c): [string, string, string?] => [c || "Other", "#a0a7b0"]),
               ].map(([c, color, ink]) => ({ label: c, value: inStock.filter((w) => (w.category || "Other") === c).reduce((s, w) => s + kg(w.weight), 0), color, ink }))} />
             ) : <p className="body">No items in stock right now.</p>}
           </Card>

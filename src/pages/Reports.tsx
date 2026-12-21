@@ -1,8 +1,8 @@
 import { useState } from "react";
-import * as d from "../data/mock.js";
-import { loadRows } from "../store.js";
-import { Card, Head, Stat } from "../components/ui.jsx";
-import { HBars, SegBar, TrendChart } from "../components/charts.jsx";
+import * as d from "../data/mock";
+import { loadRows } from "../store";
+import { Card, Head, Stat } from "../components/ui";
+import { HBars, SegBar, TrendChart } from "../components/charts";
 
 const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const kg = (w) => parseFloat(String(w || "0").replace(/,/g, "")) || 0;
@@ -13,7 +13,7 @@ const DATASETS = {
   Orders: ["/orders", d.orders], Quotations: ["/quotations", d.quotations], Warehouse: ["/warehouse", d.warehouse], Shipments: ["/shipments", d.shipments],
 };
 
-function toCsv(rows) {
+function toCsv(rows: any[]) {
   if (!rows.length) return "";
   const cols = [...new Set(rows.flatMap((r) => Object.keys(r).filter((k) => typeof r[k] !== "object")))];
   const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -39,10 +39,10 @@ export default function Reports() {
   const orderValue = orders.reduce((s, o) => s + Number(o.total), 0);
 
   // Top customers by invoiced amount.
-  const byCustomer = Object.entries(invoices.reduce((m, i) => ({ ...m, [i.customer]: (m[i.customer] || 0) + Number(i.amount) }), {}))
+  const byCustomer = Object.entries<number>(invoices.reduce((m, i) => ({ ...m, [i.customer]: (m[i.customer] || 0) + Number(i.amount) }), {} as Record<string, number>))
     .sort((a, b) => b[1] - a[1]).slice(0, 5);
   // Collected money by payment method.
-  const byMethod = Object.entries(payments.reduce((m, p) => ({ ...m, [p.method]: (m[p.method] || 0) + Number(p.amount) }), {})).sort((a, b) => b[1] - a[1]);
+  const byMethod = Object.entries<number>(payments.reduce((m, p) => ({ ...m, [p.method]: (m[p.method] || 0) + Number(p.amount) }), {})).sort((a, b) => b[1] - a[1]);
 
   const exportCsv = () => {
     const [path, fallback] = DATASETS[dataset];

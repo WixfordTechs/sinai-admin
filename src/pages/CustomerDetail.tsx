@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
-import * as d from "../data/mock.js";
-import { loadRows } from "../store.js";
-import { Badge, Card, Stat } from "../components/ui.jsx";
+import * as d from "../data/mock";
+import { loadRows } from "../store";
+import { Badge, Card, Stat } from "../components/ui";
 
 const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 

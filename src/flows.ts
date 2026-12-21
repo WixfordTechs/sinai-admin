@@ -1,5 +1,5 @@
-import * as d from "./data/mock.js";
-import { loadRows, saveRows } from "./store.js";
+import * as d from "./data/mock";
+import { loadRows, saveRows } from "./store";
 
 // Cross-section actions. Each one reads and writes the saved lists directly, so every page stays in sync.
 const today = () => new Date().toISOString().slice(0, 10);

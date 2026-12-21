@@ -1,8 +1,8 @@
 import { Fragment, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import * as d from "../data/mock.js";
-import { loadRows, saveRows } from "../store.js";
-import { Badge, Card } from "../components/ui.jsx";
+import * as d from "../data/mock";
+import { loadRows, saveRows } from "../store";
+import { Badge, Card } from "../components/ui";
 
 export default function RequestDetail({ user }) {
   const { id } = useParams();
@@ -10,7 +10,7 @@ export default function RequestDetail({ user }) {
   // Look in the saved list first so requests added in the panel can be opened too.
   const [rows, setRows] = useState(() => loadRows("/requests", d.requests));
   const req = rows.find((r) => r.id === id);
-  const extra = d.requestDetail[id] || { fields: [], history: [], messages: [], files: [] };
+  const extra = (d.requestDetail as Record<string, any>)[id ?? ""] || { fields: [], history: [], messages: [], files: [] };
   // Auto parts: Sinai sources and buys every part, so customers give no budget or supplier link.
   const isParts = req?.type === "Parts";
   const detail = {
@@ -72,7 +72,7 @@ export default function RequestDetail({ user }) {
       </div>
 
       <Card title="Progress">
-        <ol className="p-steps" style={{ "--cols": d.requestFlow.length }}>
+        <ol className="p-steps" style={{ "--cols": d.requestFlow.length } as React.CSSProperties}>
           {d.requestFlow.map((s, i) => <li key={s} className={i < step ? "done" : i === step ? "current" : ""}><i />{s}</li>)}
         </ol>
       </Card>

@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import * as d from "../data/mock.js";
-import { getSettings, loadRows, saveRows } from "../store.js";
-import { approveQuotation } from "../flows.js";
-import { Badge, Card, Stat, Stepper } from "../components/ui.jsx";
-import DocSheet from "../components/DocSheet.jsx";
+import * as d from "../data/mock";
+import { getSettings, loadRows, saveRows } from "../store";
+import { approveQuotation } from "../flows";
+import { Badge, Card, Stat, Stepper } from "../components/ui";
+import DocSheet from "../components/DocSheet";
 
 const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const stamp = () => new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
@@ -16,10 +16,10 @@ export default function QuotationDetail({ user }) {
   const nav = useNavigate();
   const [rows, setRows] = useState(() => loadRows("/quotations", d.quotations));
   const q = rows.find((x) => x.id === id);
-  const [price, setPrice] = useState(null);
+  const [price, setPrice] = useState<any>(null);
   const [note, setNote] = useState("");
   const [notice, setNotice] = useState("");
-  const [src, setSrc] = useState(null); // sourcing editor (admin only)
+  const [src, setSrc] = useState<any>(null); // sourcing editor (admin only)
 
   if (!q) return <div className="p-body" style={{ paddingTop: 32 }}><p className="body">Quotation not found.</p><Link className="p-link" to="/quotations">← Back to quotations</Link></div>;
 
@@ -30,7 +30,7 @@ export default function QuotationDetail({ user }) {
   const rate = getSettings().rate;
 
   const save = (next) => { setRows(next); saveRows("/quotations", next); };
-  const patch = (p, logText) => save(rows.map((x) => (x.id === id ? { ...x, ...p, log: logText ? [...(x.log || []), { text: logText, when: stamp(), by: user.name }] : x.log } : x)));
+  const patch = (p, logText?: string) => save(rows.map((x) => (x.id === id ? { ...x, ...p, log: logText ? [...(x.log || []), { text: logText, when: stamp(), by: user.name }] : x.log } : x)));
   const total = (a) => Number(a.itemCost || 0) + Number(a.shipping || 0) + Number(a.fee || 0);
 
   const send = () => patch({ status: "Sent" }, "Sent to customer");

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import * as d from "../data/mock.js";
-import { loadRows, saveRows } from "../store.js";
-import { Badge, Card, Head, Stat } from "../components/ui.jsx";
+import * as d from "../data/mock";
+import { loadRows, saveRows } from "../store";
+import { Badge, Card, Head, Stat } from "../components/ui";
 
 const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 

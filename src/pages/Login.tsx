@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { signIn } from "../auth.js";
-import { shipmentStages } from "../data/mock.js";
-import Brand from "../components/Brand.jsx";
-import { SITE_URL } from "../components/Layout.jsx";
+import { signIn } from "../auth";
+import { shipmentStages } from "../data/mock";
+import Brand from "../components/Brand";
+import { SITE_URL } from "../components/Layout";
 
 export default function Login() {
   const nav = useNavigate();

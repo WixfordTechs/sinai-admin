@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import * as d from "../data/mock.js";
-import { loadRows, saveRows } from "../store.js";
-import { Badge, Card, Stat } from "../components/ui.jsx";
+import * as d from "../data/mock";
+import { loadRows, saveRows } from "../store";
+import { Badge, Card, Stat } from "../components/ui";
 
 const QUICK = [
   ["Received", "Thanks for your message. We have received it and will come back to you shortly."],

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { sections } from "../sections.js";
-import { signOut } from "../auth.js";
-import Brand from "./Brand.jsx";
-import { searchAll } from "../search.js";
+import { sections } from "../sections";
+import { signOut } from "../auth";
+import Brand from "./Brand";
+import { searchAll } from "../search";
 
 // Public website address. Set VITE_SITE_URL when deploying (e.g. https://sinai-cargowave.vercel.app).
 export const SITE_URL = import.meta.env.VITE_SITE_URL || "http://localhost:3000";

@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import * as d from "../data/mock.js";
-import { getSettings, loadRows, saveRows } from "../store.js";
-import { recordPayment } from "../flows.js";
-import { Badge, Card, Stat } from "../components/ui.jsx";
-import DocSheet from "../components/DocSheet.jsx";
+import * as d from "../data/mock";
+import { getSettings, loadRows, saveRows } from "../store";
+import { recordPayment } from "../flows";
+import { Badge, Card, Stat } from "../components/ui";
+import DocSheet from "../components/DocSheet";
 
 const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const stamp = () => new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
@@ -31,7 +31,7 @@ export default function InvoiceDetail({ user }) {
   const order = loadRows("/orders", d.orders).find((o) => o.id === invoice.order);
   const quote = order && loadRows("/quotations", d.quotations).find((q) => q.id === order.quotation);
   const methods = Object.entries(METHOD_NAMES).filter(([k]) => settings.methods[k]).map(([, v]) => v);
-  const overdueDays = invoice.status !== "Paid" && invoice.due < todayStr() ? Math.round((new Date(todayStr()) - new Date(invoice.due)) / 864e5) : 0;
+  const overdueDays = invoice.status !== "Paid" && invoice.due < todayStr() ? Math.round((new Date(todayStr()).getTime() - new Date(invoice.due).getTime()) / 864e5) : 0;
 
   // Line items: use the quotation breakdown when it matches the invoice, otherwise one line for the order.
   const lines = quote && Number(quote.total) === Number(invoice.amount)

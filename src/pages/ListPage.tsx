@@ -1,16 +1,16 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import Badge from "../components/Badge.jsx";
-import { Card, Head, Stat } from "../components/ui.jsx";
-import { ROWS_KEY, daysSince, getSettings, loadRows, storageFee, withOverdue } from "../store.js";
-import { summaries } from "../summaries.js";
-import * as d from "../data/mock.js";
-import { forms } from "../forms.js";
-import { approveQuotation, createInvoice, recordPayment } from "../flows.js";
+import Badge from "../components/Badge";
+import { Card, Head, Stat } from "../components/ui";
+import { ROWS_KEY, daysSince, getSettings, loadRows, storageFee, withOverdue } from "../store";
+import { summaries } from "../summaries";
+import * as d from "../data/mock";
+import { forms } from "../forms";
+import { approveQuotation, createInvoice, recordPayment } from "../flows";
 
 const usd = (n) => "$" + Number(n).toLocaleString("en-US");
 const todayStr = () => new Date().toISOString().slice(0, 10);
-const dayDiff = (date) => Math.round((new Date(date) - new Date(todayStr())) / 864e5);
+const dayDiff = (date) => Math.round((new Date(date).getTime() - new Date(todayStr()).getTime()) / 864e5);
 
 // Generic list screen: search + status filter + table + "add" form.
 // Rows are kept in localStorage so the demo survives a refresh (the backend replaces this later).
@@ -25,16 +25,16 @@ export default function ListPage({ section, user }) {
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("All");
   const [params, setParams] = useSearchParams();
-  const [form, setForm] = useState(null);
-  const [notice, setNotice] = useState(null);
-  const [preview, setPreview] = useState(null);
+  const [form, setForm] = useState<any>(null);
+  const [notice, setNotice] = useState<any>(null);
+  const [preview, setPreview] = useState<any>(null);
   useEffect(() => {
     if (!preview) return undefined;
     const onKey = (e) => { if (e.key === "Escape") setPreview(null); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [preview]);
-  const [pay, setPay] = useState(null);
+  const [pay, setPay] = useState<any>(null);
   const reload = () => setRows(loadRows(path, section.rows));
   // Opening the form pre-fills every field that has a default (dates, assignee), so required fields are never empty by accident.
   const initialForm = () => { const def = cfg.defaults ? cfg.defaults(user) : {}; return Object.fromEntries((cfg.fields || []).filter((f) => def[f[0]] !== undefined).map((f) => [f[0], def[f[0]]])); };
@@ -48,7 +48,7 @@ export default function ListPage({ section, user }) {
     }
   }, [params]); // eslint-disable-line
 
-  const statuses = useMemo(() => ["All", ...new Set(rows.map((r) => r[statusKey]))], [rows, statusKey]);
+  const statuses = useMemo(() => ["All", ...new Set<string>(rows.map((r) => r[statusKey]))], [rows, statusKey]);
   const shown = rows.filter(
     (r) => (status === "All" || r[statusKey] === status) && JSON.stringify(r).toLowerCase().includes(q.toLowerCase())
   );

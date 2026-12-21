@@ -1,10 +1,10 @@
-import { getSettings } from "../store.js";
+import { getSettings } from "../store";
 
 const usd = (n) => "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
 
 // A paper-style document (quotation, invoice, receipt) exactly as the customer would receive it. Printable.
 // lines: [[description, usd]]   totals: [[label, usd, strong?]]   meta: [[label, value]]
-export default function DocSheet({ kind, number, badge, meta = [], billTo, lines = [], totals = [], notes }) {
+export default function DocSheet({ kind, number, badge, meta = [], billTo, lines = [], totals = [], notes }: any) {
   const s = getSettings();
   const c = s.company;
   const ghs = (n) => "GH₵" + Math.round(Number(n) * s.rate).toLocaleString("en-US");

@@ -8,7 +8,7 @@ export const withOverdue = (rows) => {
 
 export const loadRows = (path, fallback) => {
   let rows;
-  try { rows = JSON.parse(localStorage.getItem(ROWS_KEY + path)) || fallback; } catch { rows = fallback; }
+  try { rows = JSON.parse(localStorage.getItem(ROWS_KEY + path) || "null") || fallback; } catch { rows = fallback; }
   return path === "/invoices" ? withOverdue(rows) : rows;
 };
 
@@ -26,7 +26,7 @@ const DEFAULT_SETTINGS = {
 };
 export const getSettings = () => {
   try {
-    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
+    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null") || {};
     return { ...DEFAULT_SETTINGS, ...saved, company: { ...DEFAULT_SETTINGS.company, ...saved.company }, notify: { ...DEFAULT_SETTINGS.notify, ...saved.notify }, methods: { ...DEFAULT_SETTINGS.methods, ...saved.methods } };
   } catch { return DEFAULT_SETTINGS; }
 };

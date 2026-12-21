@@ -1,4 +1,4 @@
-import { requestFlow, purchaseStages, shipmentStages } from "./data/mock.js";
+import { requestFlow, purchaseStages, shipmentStages } from "./data/mock";
 
 // Add-form fields and status choices per section.
 // field: [key, label, type, options?]   type: text | number | date | select

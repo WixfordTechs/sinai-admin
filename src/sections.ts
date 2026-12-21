@@ -1,4 +1,4 @@
-import * as d from "./data/mock.js";
+import * as d from "./data/mock";
 
 // One entry per admin section. `roles` decides who sees it in the sidebar.
 // Sections with `columns` are rendered by the generic ListPage. Column: [key, label, kind?].

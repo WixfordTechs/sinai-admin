@@ -1,5 +1,5 @@
-import * as d from "./data/mock.js";
-import { loadRows } from "./store.js";
+import * as d from "./data/mock";
+import { loadRows } from "./store";
 
 // Searches the saved lists of every section the user may open. Returns up to `limit` hits.
 const SOURCES = [
@@ -17,7 +17,7 @@ const SOURCES = [
 export function searchAll(query, allowedPaths, limit = 8) {
   const q = query.trim().toLowerCase();
   if (q.length < 2) return [];
-  const hits = [];
+  const hits: any[] = [];
   for (const s of SOURCES) {
     if (!allowedPaths.includes(s.path)) continue;
     for (const r of loadRows(s.store || s.path, s.rows)) {
