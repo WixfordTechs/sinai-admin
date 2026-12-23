@@ -48,6 +48,11 @@ export const forms = {
     defaults: (user) => ({ uploaded: today(), uploadedBy: user?.name || "Staff", size: "-", visible: "No" }),
   },
   "/messages": { statusOptions: ["Unread", "Read", "Resolved"] },
+  "/suppliers": {
+    prefix: "SUP-", start: 5, statusOptions: ["Active", "Under Review", "Suspended"],
+    fields: [["name", "Supplier name", "text"], ["category", "Category", "select", ["Auto parts", "Used engines", "Transmissions", "Industrial equipment", "Filtration", "Vehicles", "Other"]], ["contact", "Contact person", "text"], ["email", "Email", "text"], ["phone", "Phone", "text"], ["location", "City, State", "text"]],
+    defaults: () => ({ orders: 0, spend: 0, status: "Active" }),
+  },
   "/content": {
     prefix: "P-", start: 14, statusOptions: ["Draft", "Published"],
     fields: [["title", "Title", "text"], ["category", "Category", "select", ["Shipping guide", "Customs", "Vehicles", "Auto parts", "News"]], ["author", "Author", "text"]],

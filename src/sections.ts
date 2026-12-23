@@ -52,6 +52,13 @@ export const sections = [
     columns: [["id", "ID"], ["title", "Title"], ["category", "Category"], ["author", "Author"], ["date", "Date"], ["views", "Views", "num"], ["status", "Status", "badge"]],
     rows: d.posts,
   },
+  { path: "/payment-verification", label: "Payment Verification", roles: ["Super Admin", "Accounts"], custom: true },
+  {
+    path: "/suppliers", label: "Suppliers", roles: ["Super Admin"], addLabel: "New supplier", statusKey: "status",
+    note: "Supplier details, purchase costs and margins are visible to Super Admins only. They never appear on the website or in the customer dashboard.",
+    columns: [["id", "ID"], ["name", "Supplier"], ["category", "Category"], ["contact", "Contact"], ["email", "Email"], ["phone", "Phone"], ["location", "Location"], ["orders", "Orders", "num"], ["spend", "Total spend", "usd"], ["status", "Status", "badge"]],
+    rows: d.suppliers,
+  },
   { path: "/reports", label: "Reports", roles: ["Super Admin", "Accounts"], custom: true },
   { path: "/settings", label: "Settings", roles: ["Super Admin"], custom: true },
 ];

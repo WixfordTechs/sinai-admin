@@ -17,8 +17,9 @@ import PaymentDetail from "./pages/PaymentDetail";
 import MessageDetail from "./pages/MessageDetail";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
+import PaymentVerification from "./pages/PaymentVerification";
 
-const custom = { "/": Dashboard, "/customers": Customers, "/reports": Reports, "/settings": Settings };
+const custom = { "/": Dashboard, "/customers": Customers, "/reports": Reports, "/settings": Settings, "/payment-verification": PaymentVerification };
 
 const details = { "/requests": RequestDetail, "/warehouse": WarehouseDetail, "/orders": OrderDetail, "/shipments": ShipmentDetail, "/invoices": InvoiceDetail, "/customers": CustomerDetail, "/quotations": QuotationDetail, "/payments": PaymentDetail, "/messages": MessageDetail };
 // Payments have no section of their own: whoever can open Invoices can open a receipt.

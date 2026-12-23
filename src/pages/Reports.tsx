@@ -1,6 +1,6 @@
 import { useState } from "react";
 import * as d from "../data/mock";
-import { loadRows } from "../store";
+import { loadRows, canSeeCost, hideConfidential } from "../store";
 import { Card, Head, Stat } from "../components/ui";
 import { HBars, SegBar, TrendChart } from "../components/charts";
 
@@ -20,7 +20,7 @@ function toCsv(rows: any[]) {
   return [cols.join(","), ...rows.map((r) => cols.map((c) => cell(r[c])).join(","))].join("\n");
 }
 
-export default function Reports() {
+export default function Reports({ user }) {
   const [dataset, setDataset] = useState("Invoices");
   const [msg, setMsg] = useState("");
 
@@ -46,7 +46,7 @@ export default function Reports() {
 
   const exportCsv = () => {
     const [path, fallback] = DATASETS[dataset];
-    const csv = toCsv(loadRows(path, fallback));
+    const csv = toCsv(loadRows(path, fallback).map((r) => (canSeeCost(user) ? r : hideConfidential(r))));
     if (!csv) { setMsg(`No ${dataset.toLowerCase()} to export yet.`); return; }
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const a = Object.assign(document.createElement("a"), { href: url, download: `sinai-cargowave-${dataset.toLowerCase()}.csv` });

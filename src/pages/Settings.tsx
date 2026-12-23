@@ -1,6 +1,7 @@
 import { useState } from "react";
 import * as d from "../data/mock";
-import { getSettings, saveSettings } from "../store";
+import { getSettings, saveSettings, loadRows, saveRows } from "../store";
+import { sections } from "../sections";
 import { Badge, Card, Head } from "../components/ui";
 
 const ROLES = ["Super Admin", "Sales", "Warehouse", "Accounts"];
@@ -10,6 +11,16 @@ const METHODS = [["bank", "Bank transfer"], ["momo", "Mobile money"], ["card", "
 export default function Settings() {
   const [s, setS] = useState(getSettings);
   const [saved, setSaved] = useState("");
+  const [team, setTeamState] = useState(() => loadRows("/staff", d.staff));
+  const [newStaff, setNewStaff] = useState({ name: "", email: "", role: "Sales" });
+  const setTeam = (v, label) => { setTeamState(v); saveRows("/staff", v); setSaved(label); };
+  const addStaff = (e) => {
+    e.preventDefault();
+    if (!newStaff.name.trim() || !newStaff.email.includes("@")) return;
+    const n = Math.max(0, ...team.map((m) => Number(String(m.id).replace("S-", "")) || 0)) + 1;
+    setTeam([...team, { id: `S-${n}`, ...newStaff, lastLogin: "Invite sent", status: "Active" }], `Staff (invite sent to ${newStaff.email})`);
+    setNewStaff({ name: "", email: "", role: "Sales" });
+  };
   const set = (patch, label) => { const next = { ...s, ...patch }; setS(next); saveSettings(next); setSaved(label); };
   const text = (group, key, label, type = "text") => (
     <label className="field">{label}
@@ -79,20 +90,34 @@ export default function Settings() {
           </Card>
         </div>
 
-        <Card title="Staff">
+        <Card title="Staff accounts">
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last login</th><th>Status</th></tr></thead>
-              <tbody>{d.staff.map((m) => <tr key={m.id}><td><b>{m.name}</b></td><td>{m.email}</td><td>{m.role}</td><td>{m.lastLogin}</td><td><Badge value={m.status} /></td></tr>)}</tbody>
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last login</th><th>Status</th><th /></tr></thead>
+              <tbody>{team.map((m) => (
+                <tr key={m.id}>
+                  <td><b>{m.name}</b></td><td>{m.email}</td>
+                  <td>{m.id === "S-1" ? m.role : <select className="p-select" value={m.role} onChange={(e) => setTeam(team.map((x) => (x.id === m.id ? { ...x, role: e.target.value } : x)), `Role for ${m.name}`)}>{ROLES.map((r) => <option key={r}>{r}</option>)}</select>}</td>
+                  <td>{m.lastLogin}</td><td><Badge value={m.status} /></td>
+                  <td>{m.id !== "S-1" && <button className="p-btn sm ghost" onClick={() => setTeam(team.map((x) => (x.id === m.id ? { ...x, status: x.status === "Active" ? "Deactivated" : "Active" } : x)), `Access for ${m.name}`)}>{m.status === "Active" ? "Deactivate" : "Reactivate"}</button>}</td>
+                </tr>
+              ))}</tbody>
             </table>
           </div>
+          <form className="p-inline" style={{ marginTop: 16 }} onSubmit={addStaff}>
+            <label className="field">Name<input value={newStaff.name} onChange={(e) => setNewStaff({ ...newStaff, name: e.target.value })} /></label>
+            <label className="field">Email<input type="email" value={newStaff.email} onChange={(e) => setNewStaff({ ...newStaff, email: e.target.value })} /></label>
+            <label className="field">Role<select value={newStaff.role} onChange={(e) => setNewStaff({ ...newStaff, role: e.target.value })}>{ROLES.map((r) => <option key={r}>{r}</option>)}</select></label>
+            <button className="p-btn" type="submit">+ Add staff</button>
+          </form>
+          <p className="small" style={{ marginTop: 8 }}>New staff get an email invite to set their password (connects with the backend).</p>
         </Card>
 
         <Card title="What each role can open">
           <div className="table-wrap">
             <table>
               <thead><tr><th>Section</th>{ROLES.map((r) => <th key={r}>{r}</th>)}</tr></thead>
-              <tbody>{d.roleAccess.map(([name, ...flags]) => <tr key={String(name)}><td><b>{name}</b></td>{flags.map((f, i) => <td key={i}>{f ? "Yes" : "-"}</td>)}</tr>)}</tbody>
+              <tbody>{sections.map((sec) => <tr key={sec.path}><td><b>{sec.label}</b></td>{ROLES.map((r) => <td key={r}>{sec.roles.includes(r) ? "Yes" : "-"}</td>)}</tr>)}</tbody>
             </table>
           </div>
         </Card>

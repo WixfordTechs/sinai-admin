@@ -21,7 +21,9 @@ export default function Customers() {
 
   // Sign-up flow: customer registers on the website → "Pending activation" until they click the email link
   // (or staff activate the account here) → "Active". Active accounts can be suspended and reactivated.
-  const toggle = (c) => setList(list.map((x) => (x.id === c.id ? { ...x, status: x.status === "Active" ? "Suspended" : "Active" } : x)));
+  // Admins can also mark a customer as verified (ID / phone checked), and deactivate an account for good.
+  const update = (c, p) => setList(list.map((x) => (x.id === c.id ? { ...x, ...p } : x)));
+  const deactivate = (c) => { if (window.confirm(`Deactivate ${c.name}'s account? They will no longer be able to sign in.`)) update(c, { status: "Deactivated" }); };
   const pending = list.filter((c) => c.status === "Pending activation").length;
 
   const shown = list.filter((c) => JSON.stringify(c).toLowerCase().includes(q.toLowerCase()));
@@ -29,10 +31,10 @@ export default function Customers() {
 
   return (
     <>
-      <Head title="Customers" text="Customers sign up on the website and activate their account from the email link we send. Here you can activate pending accounts, and suspend or reactivate accounts." />
+      <Head title="Customers" text="Customers register on the website and activate their account through email verification – no admin approval needed. Here you can verify customers, manage accounts, and suspend or deactivate them." />
       <div className="p-body">
         <div className="p-stats">
-          <Stat icon="users" tone="blue" label="Customers" value={list.length} sub={`${list.filter((c) => c.status === "Active").length} active, ${pending} pending activation, ${list.filter((c) => c.status === "Suspended").length} suspended`} />
+          <Stat icon="users" tone="blue" label="Customers" value={list.length} sub={`${list.filter((c) => c.status === "Active").length} active, ${list.filter((c) => c.verified).length} verified, ${pending} pending email, ${list.filter((c) => c.status === "Suspended" || c.status === "Deactivated").length} suspended / deactivated`} />
           <Stat icon="clock" tone="orange" label="New this month" value={list.filter((c) => c.joined >= new Date().toISOString().slice(0, 8) + "01").length} sub="joined since the 1st" />
           <Stat icon="doc" tone="teal" label="Total billed" value={usd(totalBilled)} sub={`${usd(totalBilled / (list.filter((c) => c.status === "Active").length || 1))} per active customer`} />
           <Stat icon="inbox" tone="navy" label="Requests per customer" value={(requests.length / (list.length || 1)).toFixed(1)} sub={`${requests.length} requests, ${orders.length} orders`} />
@@ -49,13 +51,19 @@ export default function Customers() {
                   return (
                     <tr key={c.id}>
                       <td><b>{c.id}</b></td>
-                      <td><Link className="p-link" to={`/customers/${c.id}`}>{c.name}</Link></td>
+                      <td><Link className="p-link" to={`/customers/${c.id}`}>{c.name}</Link>{c.verified && <span className="p-verified" title="Verified by admin">✓ Verified</span>}</td>
                       <td>{c.email}</td><td>{c.phone}</td><td>{c.city}, {c.country}</td><td>{c.joined}</td>
                       <td>{requests.filter((r) => r.customer === c.name).length}</td>
                       <td>{orders.filter((o) => o.customer === c.name).length}</td>
                       <td>{usd(m.billed)}</td><td className={m.owed > 0 ? "p-warn" : ""}>{usd(m.owed)}</td>
                       <td><Badge value={c.status} /></td>
-                      <td><button className={`p-btn sm ${c.status === "Pending activation" ? "" : "ghost"}`} onClick={() => toggle(c)}>{c.status === "Active" ? "Suspend" : c.status === "Pending activation" ? "Activate now" : "Reactivate"}</button></td>
+                      <td><div className="p-inline p-nowrap">
+                        {c.status === "Pending activation" && <button className="p-btn sm ghost" title="Only if the customer cannot use the email link" onClick={() => update(c, { status: "Active" })}>Activate manually</button>}
+                        {c.status === "Active" && <button className="p-btn sm ghost" onClick={() => update(c, { verified: !c.verified })}>{c.verified ? "Remove verification" : "Verify"}</button>}
+                        {c.status === "Active" && <button className="p-btn sm ghost" onClick={() => update(c, { status: "Suspended" })}>Suspend</button>}
+                        {(c.status === "Suspended" || c.status === "Deactivated") && <button className="p-btn sm ghost" onClick={() => update(c, { status: "Active" })}>Reactivate</button>}
+                        {c.status !== "Deactivated" && <button className="p-btn sm ghost p-danger" onClick={() => deactivate(c)}>Deactivate</button>}
+                      </div></td>
                     </tr>
                   );
                 })}

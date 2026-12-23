@@ -1,5 +1,5 @@
 // Reads a section's rows, including anything added in the panel (saved in localStorage by ListPage).
-export const ROWS_KEY = "scw-admin-v7-rows"; // bumped when the demo data changes, so old saved rows are not shown
+export const ROWS_KEY = "scw-admin-v8-rows"; // bumped when the demo data changes, so old saved rows are not shown
 // An unpaid invoice past its due date is overdue.
 export const withOverdue = (rows) => {
   const today = new Date().toISOString().slice(0, 10);
@@ -38,3 +38,8 @@ export const storageFee = (row) => {
   const over = Math.max(0, daysSince(row.received) - Number(row.free || 30));
   return over * Number(getSettings().storageFeePerDay);
 };
+
+// Supplier, purchase cost and margin are confidential: only Super Admins see them (client requirement).
+export const CONFIDENTIAL = ["supplier", "supplierLink", "purchaseCost", "margin"];
+export const canSeeCost = (user) => user?.role === "Super Admin";
+export const hideConfidential = (row) => Object.fromEntries(Object.entries(row).filter(([k]) => !CONFIDENTIAL.includes(k)));

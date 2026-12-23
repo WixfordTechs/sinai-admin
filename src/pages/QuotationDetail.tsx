@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import * as d from "../data/mock";
-import { getSettings, loadRows, saveRows } from "../store";
+import { getSettings, loadRows, saveRows, canSeeCost } from "../store";
 import { approveQuotation } from "../flows";
 import { Badge, Card, Stat, Stepper } from "../components/ui";
 import DocSheet from "../components/DocSheet";
@@ -57,6 +57,7 @@ export default function QuotationDetail({ user }) {
   // Auto parts are sourced and bought by Sinai: supplier, purchase cost and margin stay in the admin panel.
   // The customer only ever sees the item price (cost + margin), shipping, fee and total.
   const sourced = request?.type === "Parts" || q.purchaseCost !== undefined;
+  const showCost = canSeeCost(user);
   const marginPct = q.purchaseCost ? Math.round((Number(q.margin || 0) / Number(q.purchaseCost)) * 100) : null;
   const saveSourcing = () => {
     const cost = Number(src.purchaseCost || 0), margin = Number(src.margin || 0), itemCost = cost + margin;
@@ -86,7 +87,7 @@ export default function QuotationDetail({ user }) {
 
       <div className="p-stats no-print">
         <Stat icon="money" tone="blue" label="Quote total" value={usd(q.total)} sub={`GH₵${Math.round(q.total * rate).toLocaleString("en-US")}`} />
-        {sourced
+        {sourced && showCost
           ? <Stat icon="inbox" tone="teal" label="Margin (admin only)" value={q.purchaseCost !== undefined ? usd(q.margin || 0) : "-"} sub={marginPct === null ? "add purchase cost below" : `${marginPct}% on purchase cost`} />
           : <Stat icon="inbox" tone="teal" label="Customer budget" value={request?.budget ? usd(request.budget) : "-"} sub={vsBudget === null ? "no budget given" : vsBudget > 0 ? `quote is ${vsBudget}% over budget` : `quote is ${-vsBudget}% under budget`} />}
         <Stat icon="clock" tone="orange" label="Valid until" value={q.expires} sub={q.status === "Approved" ? "approved" : q.expires < new Date().toISOString().slice(0, 10) ? "validity has passed" : "still valid"} />
@@ -108,7 +109,7 @@ export default function QuotationDetail({ user }) {
         </div>
 
         <div className="p-col no-print">
-          {sourced && (
+          {sourced && showCost && (
             <Card title="Sourcing" className="p-internal" action={!src && q.status !== "Approved" && <button className="p-link" onClick={() => setSrc({ supplier: q.supplier || "", supplierLink: q.supplierLink || "", purchaseCost: q.purchaseCost ?? "", margin: q.margin ?? "" })}>Edit</button>}>
               <span className="p-internal-tag">Admin only · never shown to the customer</span>
               {src ? (

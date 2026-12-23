@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import * as d from "../data/mock";
-import { getSettings, loadRows, saveRows } from "../store";
+import { getSettings, loadRows, saveRows, canSeeCost } from "../store";
 import { createInvoice } from "../flows";
 import { Badge, Card, Stepper } from "../components/ui";
 
@@ -107,7 +107,7 @@ export default function OrderDetail({ user }) {
           {(() => {
             // Parts and products are bought by Sinai. Supplier, cost and margin are for staff only.
             const s = order.supplier || order.purchaseCost !== undefined && order.purchaseCost !== "" ? order : quote?.supplier ? quote : null;
-            if (!s) return null;
+            if (!s || !canSeeCost(user)) return null;
             const pct = s.purchaseCost ? Math.round((Number(s.margin || 0) / Number(s.purchaseCost)) * 100) : null;
             return (
               <Card title="Sourcing" className="p-internal">

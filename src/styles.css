@@ -493,3 +493,7 @@ tr.p-click:hover td b { color: var(--orange); }
   .p-grid { grid-template-columns: 1fr; }
   .p-col > *:not(.print-keep) { display: none; }
 }
+
+.p-verified { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: #e3f6ee; color: #0a7a52; font-size: 11px; font-weight: 700; }
+.p-nowrap { flex-wrap: nowrap; }
+.p-danger { color: #a12828 !important; }

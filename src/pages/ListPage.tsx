@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Badge from "../components/Badge";
 import { Card, Head, Stat } from "../components/ui";
-import { ROWS_KEY, daysSince, getSettings, loadRows, storageFee, withOverdue } from "../store";
+import { ROWS_KEY, daysSince, getSettings, loadRows, storageFee, withOverdue, CONFIDENTIAL, canSeeCost } from "../store";
 import { summaries } from "../summaries";
 import * as d from "../data/mock";
 import { forms } from "../forms";
@@ -15,7 +15,8 @@ const dayDiff = (date) => Math.round((new Date(date).getTime() - new Date(todayS
 // Generic list screen: search + status filter + table + "add" form.
 // Rows are kept in localStorage so the demo survives a refresh (the backend replaces this later).
 export default function ListPage({ section, user }) {
-  const { path, label, columns, statusKey, addLabel, link } = section;
+  const { path, label, columns: allColumns, statusKey, addLabel, link, note } = section;
+  const columns = canSeeCost(user) ? allColumns : allColumns.filter(([k]) => !CONFIDENTIAL.includes(k));
   const cfg = forms[path] || {};
   const storeKey = ROWS_KEY + path;
 
@@ -129,6 +130,7 @@ export default function ListPage({ section, user }) {
         action={addLabel && cfg.fields && <button className="p-btn" onClick={() => setForm(initialForm())}>+ {addLabel}</button>}
       />
       <div className="p-body">
+        {note && <div className="p-alert p-internal"><span><b className="p-internal-tag">Confidential</b> {note}</span></div>}
         {notice && <div className="p-alert"><span>{notice.text}</span><span>{notice.to && <Link className="p-link" to={notice.to}>{notice.link} →</Link>} <button className="p-link" onClick={() => setNotice(null)}>Dismiss</button></span></div>}
         {summaries[path] && <div className="p-stats">{summaries[path](rows).map((s) => <Stat key={s.label} {...s} />)}</div>}
         <div className="p-toolbar">
@@ -214,7 +216,7 @@ export default function ListPage({ section, user }) {
           <form className="p-modal form" onClick={(e) => e.stopPropagation()} onSubmit={save}>
             <div className="p-card-head"><h3 className="h6">{addLabel}</h3><button type="button" className="p-x" onClick={() => setForm(null)} aria-label="Close">×</button></div>
             <div className="p-form">
-              {cfg.fields.map(([key, lbl, type, opts]) => (
+              {cfg.fields.filter(([key]) => canSeeCost(user) || !CONFIDENTIAL.includes(key)).map(([key, lbl, type, opts]) => (
                 <label key={key} className="field">{lbl}
                   {type === "select" ? (
                     <select required value={form[key] || ""} onChange={(e) => setForm({ ...form, [key]: e.target.value })}>

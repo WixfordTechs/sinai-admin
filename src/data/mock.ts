@@ -7,9 +7,9 @@ export const shipmentStages = ["Received", "Warehouse Processing", "Dispatched",
 
 
 export const customers = [
-  { id: "C-001", name: "Kwame Mensah", email: "customer@gmail.com", phone: "+233 24 000 0000", city: "Accra", country: "Ghana", joined: "2026-06-12", orders: 3, status: "Active" },
+  { id: "C-001", name: "Kwame Mensah", email: "customer@gmail.com", phone: "+233 24 000 0000", city: "Accra", country: "Ghana", joined: "2026-06-12", orders: 3, status: "Active", verified: true },
   { id: "C-002", name: "Esi Appiah", email: "esi@example.com", phone: "+233 26 555 0101", city: "Takoradi", country: "Ghana", joined: "2026-08-03", orders: 1, status: "Active" },
-  { id: "C-003", name: "Nana Owusu", email: "nana@example.com", phone: "+233 54 777 8899", city: "Tema", country: "Ghana", joined: "2026-03-21", orders: 5, status: "Active" },
+  { id: "C-003", name: "Nana Owusu", email: "nana@example.com", phone: "+233 54 777 8899", city: "Tema", country: "Ghana", joined: "2026-03-21", orders: 5, status: "Active", verified: true },
   { id: "C-004", name: "Kojo Danso", email: "kojo@example.com", phone: "+233 24 222 3333", city: "Kumasi", country: "Ghana", joined: "2026-10-09", orders: 0, status: "Suspended" },
   { id: "C-005", name: "Yaw Boateng", email: "yaw@example.com", phone: "+233 20 444 5566", city: "Accra", country: "Ghana", joined: "2026-12-20", orders: 0, status: "Pending activation" },
 ];
@@ -82,6 +82,21 @@ export const posts = [
   { id: "P-12", title: "RoRo vs Container Shipping", category: "Shipping guide", author: "Admin", date: "2026-11-30", views: 1240, status: "Published" },
   { id: "P-11", title: "Clearing cargo at Tema: documents", category: "Customs", author: "Admin", date: "2026-11-12", views: 860, status: "Published" },
   { id: "P-13", title: "Winter auction tips (draft)", category: "Vehicles", author: "Ama Sales", date: "2026-12-18", views: 0, status: "Draft" },
+];
+
+// Suppliers Sinai buys from. Confidential: Super Admin only, never shown to customers.
+export const suppliers = [
+  { id: "SUP-01", name: "Eastern Auto Supply (demo)", category: "Auto parts", contact: "Mike Turner", email: "orders@eastern-demo.com", phone: "+1 410 555 0141", location: "Baltimore, MD", orders: 2, spend: 640, status: "Active" },
+  { id: "SUP-02", name: "Midwest Engine Recyclers (demo)", category: "Used engines", contact: "Dana Lee", email: "sales@midwest-demo.com", phone: "+1 312 555 0188", location: "Chicago, IL", orders: 1, spend: 1250, status: "Active" },
+  { id: "SUP-03", name: "Southern Transmission Parts (demo)", category: "Transmissions", contact: "Carlos Ruiz", email: "parts@southern-demo.com", phone: "+1 713 555 0122", location: "Houston, TX", orders: 1, spend: 980, status: "Active" },
+  { id: "SUP-04", name: "Gulf Industrial Equipment (demo)", category: "Industrial equipment", contact: "Paula Grant", email: "quotes@gulf-demo.com", phone: "+1 504 555 0170", location: "New Orleans, LA", orders: 0, spend: 0, status: "Under Review" },
+];
+
+// Bank / Zelle / mobile money receipts uploaded by customers, waiting for Accounts to verify.
+export const receipts = [
+  { id: "RC-104", invoice: "INV-3090", customer: "Esi Appiah", amount: 1000, method: "Mobile money", ref: "MM-88123", submitted: "2026-12-22", file: "momo-MM-88123.jpg", status: "Pending" },
+  { id: "RC-103", invoice: "INV-3101", customer: "Kwame Mensah", amount: 320, method: "Zelle", ref: "ZL-55120", submitted: "2026-12-21", file: "zelle-receipt.pdf", status: "Pending" },
+  { id: "RC-101", invoice: "INV-3101", customer: "Kwame Mensah", amount: 300, method: "Bank transfer", ref: "GCB-77812", submitted: "2026-12-15", file: "bank-slip.jpg", status: "Verified", by: "Efua Accounts" },
 ];
 
 export const staff = [
@@ -164,5 +179,7 @@ export const roleAccess = [
   ["Messages", true, true, false, false],
   ["Website Content", true, true, false, false],
   ["Reports", true, false, false, true],
+  ["Payment Verification", true, false, false, true],
+  ["Suppliers", true, false, false, false],
   ["Settings", true, false, false, false],
 ];

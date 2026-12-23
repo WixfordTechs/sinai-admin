@@ -31,6 +31,11 @@ export default function Dashboard({ user }) {
   const openReq = requests.filter((r) => r.status !== "Converted to Order").length;
   const unread = messages.filter((m) => m.status === "Unread").length;
   const inStock = warehouse.filter((w) => w.status === "In stock");
+  const receipts = loadRows("/receipts", d.receipts).filter((r) => r.status === "Pending");
+  const pendingAct = customers.filter((c) => c.status === "Pending activation").length;
+  const sourced = orders.filter((o) => o.purchaseCost);
+  const cost = sourced.reduce((s, o) => s + Number(o.purchaseCost || 0), 0);
+  const margin = sourced.reduce((s, o) => s + Number(o.margin || 0), 0);
   const active = shipments.filter((s) => s.stage !== "Delivered");
 
   return (
@@ -158,12 +163,25 @@ export default function Dashboard({ user }) {
           </div>
 
           <div className="p-col">
+            {user.role === "Super Admin" && (
+              <Card title="Procurement & margins" className="p-internal">
+                <span className="p-internal-tag">Admin only</span>
+                <dl className="p-dl">
+                  <dt>Sourced orders</dt><dd>{sourced.length}</dd>
+                  <dt>Purchase cost</dt><dd>{usd(cost)}</dd>
+                  <dt>Margin earned</dt><dd><b>{usd(margin)}</b> ({cost ? Math.round((margin / cost) * 100) : 0}% on cost)</dd>
+                </dl>
+                <Link className="p-link" to="/suppliers">Manage suppliers →</Link>
+              </Card>
+            )}
             <Card title="Needs attention">
               <ul className="p-notes">
                 <li>{plural(newReq, "new request")} to review</li>
                 <li>{plural(overdue.length, "overdue invoice")}, {usd(overdueBalance)} unpaid</li>
                 <li>{plural(unread, "unread customer message")}</li>
                 <li>{plural(quotations.filter((q) => q.status === "Expired").length, "expired quotation")}</li>
+                <li><Link className="p-link" to="/payment-verification">{plural(receipts.length, "payment receipt")} to verify</Link></li>
+                <li>{plural(pendingAct, "customer")} waiting for email activation</li>
               </ul>
             </Card>
             <Card title="Next arrivals">
