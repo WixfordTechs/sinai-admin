@@ -45,10 +45,10 @@ button { font: inherit; cursor: pointer; }
 .eyebrow.light { color: var(--white); }
 @media (max-width: 1199.98px) { .h1 { font-size: 54px; line-height: 1.2; } .h2 { font-size: 36px; } .h4 { font-size: 26px; } .h5 { font-size: 22px; } .h6 { font-size: 19px; } }
 @media (max-width: 809.98px) { .h1 { font-size: 40px; } .h2 { font-size: 30px; } .h4 { font-size: 24px; } .h5 { font-size: 20px; } .h6 { font-size: 18px; } }
-.brand { display: inline-flex; align-items: center; padding: 4px 8px; background: var(--white); border-radius: var(--radius); }
-.brand { --h: 56px; }
-.logo-crop { display: block; width: calc(var(--h) * 1.9227); height: var(--h); overflow: hidden; }
-.logo-crop img { display: block; height: calc(var(--h) * 1.3597); width: auto; max-width: none; margin: calc(var(--h) * -0.1799) 0 0 calc(var(--h) * -0.2482); }
+.brand { display: inline-flex; align-items: center; }
+.brand { --h: 84px; }
+.logo-crop { display: block; width: var(--h); height: var(--h); overflow: hidden; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.18), 0 6px 16px rgba(0,0,0,.25); }
+.logo-crop img { display: block; height: calc(var(--h) * 1.1011); width: auto; max-width: none; margin: calc(var(--h) * -0.0032) 0 0 calc(var(--h) * -0.0538); }
 .brand-mark { width: 26px; height: 26px; border-radius: 2px; background: var(--navy); display: grid; place-items: center; }
 .brand b { color: var(--orange); font-weight: 700; }
 .field { display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--muted); }
